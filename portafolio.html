@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Portafolio | Liliana Pat</title>
+    <link rel="icon" href="inicial.png" type="image/png">
+    
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="portafolio.css">
+    <link rel="stylesheet" href="mobile.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
+    <!-- LIBRERÍA DEARFLIP (Flipbook) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/dflip/css/dflip.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/dflip/css/themify-icons.min.css">
+</head>
+<body>
+
+<div class="contenedor portfolio-page">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="logo">
+            <img src="Inicial.png" alt="Iniciales">
+        </div>
+
+        <div class="menu">
+            <a href="index.html" class="menu-item">
+                <i class="fa-solid fa-house"></i>
+                <span class="menu-text">Inicio</span>
+            </a>
+
+            <a href="portafolio.html" class="menu-item active">
+                <i class="fa-solid fa-book"></i>
+                <span class="menu-text">Portafolio</span>
+            </a>
+
+            <a href="contacto.html" class="menu-item">
+                <i class="fa-solid fa-envelope"></i>
+                <span class="menu-text">Contacto</span>
+            </a>
+
+            <div class="menu-item" onclick="toggleMenu()">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+    </aside>
+
+    <!-- CONTENIDO -->
+    <main class="portfolio-main">
+        <div class="portfolio-box">
+
+            <!-- HEADER -->
+            <div class="portfolio-header visual-header">
+                <img src="firma.png" alt="Firma" class="firma-portafolio">
+                <h1>PORTAFOLIO</h1>
+            </div>
+
+            <!-- MENU VISUAL -->
+<section class="portfolio-showcase">
+
+    <a href="#"
+       class="showcase-card ilustracion-card"
+       data-label="Ilustración"
+       onclick="openSection(event, 'ilustracion', this)">
+
+        <div class="showcase-bg"></div>
+
+        <img src="ilustración.png"
+             class="img-ilustracion"
+             alt="Ilustración">
+
+        <h3>Ilustración</h3>
+
+    </a>
+
+
+    <a href="#"
+       class="showcase-card modelado-card"
+       data-label="Modelado 3D"
+       onclick="openSection(event, 'modelado', this)">
+
+        <div class="showcase-bg"></div>
+
+        <img src="modelado.png"
+             alt="Modelado 3D">
+
+        <h3>Modelado 3D</h3>
+
+    </a>
+
+
+    <a href="#"
+       class="showcase-card editorial-card"
+       data-label="Diseño editorial"
+       onclick="openSection(event, 'editorial', this)">
+
+        <div class="showcase-bg"></div>
+
+        <img src="editorial.png"
+             alt="Diseño Editorial">
+
+        <h3>Diseño editorial</h3>
+
+    </a>
+
+
+    <a href="#"
+       class="showcase-card publicidad-card"
+       data-label="Publicidad"
+       onclick="openSection(event, 'publicidad', this)">
+
+        <div class="showcase-bg"></div>
+
+        <img src="publicidad.png"
+             alt="Publicidad">
+
+        <h3>Publicidad</h3>
+
+    </a>
+
+</section>
+            <!-- CONTENIDO DE SECCIONES -->
+            <div class="portfolio-content">
+
+                <!-- ILUSTRACION -->
+                <section id="ilustracion" class="portfolio-section hidden">
+                   
+<!-- PRIMER APARTADO: CARRUSEL DE IMÁGENES -->
+
+<div class="ilustracion-container">
+    <div class="ilustracion-row">
+        
+        <!-- Imagen 1 -->
+        <div class="ilustracion-item item1">
+            <img src="Post1C.png" class="img-bw">
+            <img src="Post1.png" class="img-color">
+        </div>
+
+        <!-- Imagen 2 -->
+        <div class="ilustracion-item item2">
+            <img src="Post2C.png" class="img-bw">
+            <img src="Post2.png" class="img-color">
+        </div>
+
+        <!-- Imagen 3 -->
+        <div class="ilustracion-item item3">
+            <img src="Post3C.png" class="img-bw">
+            <img src="Post3.png" class="img-color">
+        </div>
+
+        <!-- Imagen 4 -->
+        <div class="ilustracion-item item4">
+            <img src="Post4C.png" class="img-bw">
+            <img src="Post4.png" class="img-color">
+        </div>
+
+    </div>
+</div>
+                  
+<!-- SEGUNDO APARTADO: GALERIA DE MUSICA -->
+
+<section class="music-gallery active">
+<div class="liquid-layer"></div>
+
+
+    <div class="music-container">
+
+        <div class="music-background"></div>
+
+        <div class="music-layout">
+
+        <!-- ======================================
+        VISOR DISCO
+        ====================================== -->
+
+        <div class="album-stage">
+
+            <!-- DISCO GORILLAZ -->
+
+            <div class="album active">
+
+                <div class="vinyl-card">
+
+                    <img src="Disco2D.png" class="vinyl">
+
+                    <img src="2D.png" class="cover">
+
+                </div>
+
+            </div>
+
+            <!-- DISCO MANESKIN -->
+
+            <div class="album">
+
+                <div class="vinyl-card">
+
+                    <img src="DiscoB.png" class="vinyl">
+
+                    <img src="Bla.png" class="cover">
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ======================================
+        REPRODUCTORES
+        ====================================== -->
+
+        <div class="music-selector">
+
+           <!-- CRACKER ISLAND (Gorillaz) -->
+<div class="player-ui selector active-player" data-album="0">
+    <div class="player-inner">
+        <div class="player-left">
+            <div class="song-info">
+                <h4>Cracker Island</h4>
+                <span>Gorillaz</span>
+            </div>
+            <div class="progress">
+                <span class="time-current">1:20</span>
+                <div class="song-line"></div>
+                <span class="time-total">3:34</span>
+            </div>
+            <div class="controls">
+	        <i class="fa-solid fa-shuffle"></i>
+                <i class="fa-solid fa-backward-step"></i>
+                <i class="fa-solid fa-play"></i>
+                <i class="fa-solid fa-forward-step"></i>
+                <i class="fa-solid fa-repeat"></i>
+            </div>
+        </div>
+        <div class="player-right">
+            <img src="2DRepro.png" class="player-cover" alt="Disco">
+            <a href="https://open.spotify.com/artist/3AA28KZvwAUcZuOKwyblJQ" target="_blank" class="favorite-btn" title="Escuchar en Spotify">♥</a>
+        </div>
+    </div>
+</div>
+
+
+<!-- BLA BLA BLA (Måneskin) -->
+<div class="player-ui selector" data-album="1">
+    <div class="player-inner">
+        <div class="player-left">
+            <div class="song-info">
+                <h4>Bla bla bla</h4>
+                <span>Måneskin</span>
+            </div>
+            <div class="progress">
+                <span class="time-current">1:20</span>
+                <div class="song-line"></div>
+                <span class="time-total">2:53</span>
+            </div>
+            <div class="controls">
+                <i class="fa-solid fa-shuffle"></i>
+   	        <i class="fa-solid fa-backward-step"></i>
+                <i class="fa-solid fa-play"></i>
+                <i class="fa-solid fa-forward-step"></i>
+                <i class="fa-solid fa-repeat"></i>
+            </div>
+        </div>
+        <div class="player-right">
+            <img src="BlaRepro.png" class="player-cover" alt="Disco">
+            <a href="https://open.spotify.com/artist/0lAWpj5szCSwM4rUMHYmrr" target="_blank" class="favorite-btn" title="Escuchar en Spotify">♥</a>
+        </div>
+    </div>
+</div>
+
+ </section>
+
+<!-- TERCER APARTADO: REPRODUCTOR CON DISCOS GIRATORIOS -->
+<div class="reproductor-discos-container">
+    
+    <!-- DISCO IZQUIERDO -->
+    <div class="disco-giratorio left">
+        <img src="Disc2.png" alt="Disco giratorio">
+    </div>
+
+    <!-- REPRODUCTORES CENTRALES -->
+    <div class="reproductores-centro">
+        
+        <!-- Reproductor 1 -->
+        <div class="reproductor-animado">
+            <img src="12.png" class="reproductor-img active" data-index="0">
+            <img src="13.png" class="reproductor-img" data-index="1">
+            <img src="14.png" class="reproductor-img" data-index="2">
+            <img src="15.png" class="reproductor-img" data-index="3">
+        </div>
+
+        <!-- Reproductor 2 -->
+        <div class="reproductor-animado">
+            <img src="8.png" class="reproductor-img active" data-index="0">
+            <img src="9.png" class="reproductor-img" data-index="1">
+            <img src="10.png" class="reproductor-img" data-index="2">
+            <img src="11.png" class="reproductor-img" data-index="3">
+        </div>
+
+    </div>
+
+    <!-- DISCO DERECHO -->
+    <div class="disco-giratorio right">
+        <img src="Disc.png" alt="Disco giratorio">
+    </div>
+
+</div>
+
+
+
+<!-- =========================================================
+CUARTO APARTADO — CARTAS 3D
+========================================================= -->
+
+<div class="cartas-ilustracion">
+
+    <!-- CARTA 1 -->
+    <div class="card-3d-container carta-a">
+
+        <div class="card-3d">
+
+            <div class="card-face front">
+                <img src="CartaA.png" alt="">
+            </div>
+
+            <div class="card-face back">
+                <img src="CartaB.png" alt="">
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- CARTA 2 -->
+    <div class="card-3d-container carta-b">
+
+        <div class="card-3d">
+
+            <div class="card-face front">
+                <img src="CartaC.png" alt="">
+            </div>
+
+            <div class="card-face back">
+                <img src="CartaD.png" alt="">
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+</section>
+
+
+
+                <!-- MODELADO -->
+                <section id="modelado" class="portfolio-section hidden">
+                    <div class="modelado-grid">
+                        <!-- VISOR 3D -->
+                        <div class="viewer-card">
+                            <model-viewer
+                                src="https://raw.githubusercontent.com/LilianaP806/portafolio-3d/main/Sunny.glb"
+                                camera-controls
+                                auto-rotate
+                                shadow-intensity="0"
+                                exposure="1"
+                                auto-rotate-delay="0"
+                                rotation-per-second="25deg">
+                            </model-viewer>
+                        </div>
+
+                        <!-- CARRUSEL -->
+                        <div class="carousel-card">
+                            <button class="flecha izquierda" onclick="cambiarImagen(-1)">
+                                <i class="fa-solid fa-chevron-left"></i>
+                            </button>
+                            <img id="imagen-carrusel" src="sunny1.png" alt="Render Sunny">
+                            <button class="flecha derecha" onclick="cambiarImagen(1)">
+                                <i class="fa-solid fa-chevron-right"></i>
+                            </button>
+                        </div>
+
+                        <!-- INFO -->
+                        <div class="info-card-modelado">
+                            <img src="S3.png" class="sticker-sunny" id="stickerSunny" alt="Sticker Sunny">
+                            <h2>MODELADO DE PERSONAJE ORIGINAL</h2>
+                            <h1>Sunny</h1>
+                            <div class="preview-box">
+                                <img src="Sunny en la cafeteria.png" alt="Sunny en cafetería">
+                            </div>
+                            <div class="paleta-modelado">
+                                <span style="background:#ADE4D8;">#ade4d8</span>
+                                <span style="background:#FFC7C4;">#ffc7c4</span>
+                                <span style="background:#E4A393;">#e4a393</span>
+                                <span style="background:#FFF2CD;">#ff2cd</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- BMO (ESTRUCTURA CORREGIDA) -->
+                    <div class="modelado-grid modelado-bmo dos-columnas">
+                        <div class="bmo-columna-izquierda">
+                            <div class="viewer-card">
+                                <model-viewer
+                                    src="https://raw.githubusercontent.com/LilianaP806/portafolio2-3d/main/BMO.glb"
+                                    camera-controls
+                                    auto-rotate
+                                    shadow-intensity="0"
+                                    exposure="1"
+                                    auto-rotate-delay="0"
+                                    rotation-per-second="20deg">
+                                </model-viewer>
+                            </div>
+                        </div>
+
+                        <div class="bmo-columna-derecha-agrupada">
+                            <div class="info-card-modelado info-bmo">
+                                <div class="titulo-bmo-sticker">
+                                    <img src="bmo1.png" class="sticker-bmo" alt="Sticker BMO">
+                                    <h2>MODELADO DE PERSONAJE</h2>
+                                </div>
+                                <div class="bmo-paleta-izquierda">
+                                    <span style="background:#c0f6d5;"></span>
+                                    <span style="background:#12aca4;"></span>
+                                </div>
+                                <div class="bmo-paleta-derecha">
+                                    <span style="background:#318790;"></span>
+                                    <span style="background:#65bec4;"></span>
+                                </div>
+                            </div>
+
+                            <div class="carousel-card carousel-bmo-interno">
+                                <button class="flecha izquierda" onclick="cambiarImagenBMO(-1)">
+                                    <i class="fa-solid fa-chevron-left"></i>
+                                </button>
+                                <img id="imagen-carrusel-bmo" src="Render BMO ridding2.png" alt="Render BMO">
+                                <button class="flecha derecha" onclick="cambiarImagenBMO(1)">
+                                    <i class="fa-solid fa-chevron-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- DISEÑO EDITORIAL (Flipbook implementado) -->
+                <section id="editorial" class="portfolio-section hidden">
+                    <div class="pdf-card">
+
+                        <div class="revistas-container">
+                            <!-- Revista 1 -->
+                            <div class="revista-wrapper">
+                                <div class="_df_thumb" id="df_visiones" 
+                                     source="https://raw.githubusercontent.com/LilianaP806/RevistaVisiones/main/Visiones.pdf" 
+                                     thumb="Visiones.jpg"></div>
+                                <div class="sinopsis">
+                                    <p>Una exploración visual sobre las tendencias de fotografía y el arte digital.</p>
+                                </div>
+                            </div>
+
+                            <!-- Revista 2 -->
+                            <div class="revista-wrapper">
+                                <div class="_df_thumb" id="df_monet" 
+                                     source="https://raw.githubusercontent.com/LilianaP806/RevistaMonet/main/Monet.pdf" 
+                                     thumb="Monet.jpg"></div>
+                                <div class="sinopsis">
+                                    <p>Un tributo editorial a la vida y obra del maestro del impresionismo, Claude Monet.</p>
+                                </div>
+                            </div>
+
+                            <!-- Revista 3 -->
+                            <div class="revista-wrapper">
+                                <div class="_df_thumb" id="df_dulce" 
+                                     source="https://raw.githubusercontent.com/LilianaP806/RevistaDAtelier/main/Dulce Atelier.pdf" 
+                                     thumb="DulceAtelier.jpg"></div>
+                                <div class="sinopsis">
+                                    <p>Catálogo de repostería pensado para inspirar, aprender y disfrutar del placer simple y universal que nos regala un buen postre.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- PUBLICIDAD -->
+                 <section id="publicidad" class="portfolio-section hidden">
+                    <div class="publicidad-container">
+                        <!-- CARPETA INTERACTIVA -->
+                        <div class="carpeta-wrapper" id="carpetaWrapper" onclick="abrirCarpeta()">
+                            <!-- Imágenes que asoman al hacer hover -->
+                            <div class="carpeta-preview-imgs">
+                                <img src="Mercadito.png" class="preview-img p1">
+                                <img src="Lentes1.jpeg" class="preview-img p2">
+                                <img src="Primavera.png" class="preview-img p3">
+                            </div>
+
+                           <!-- SELLO DECORATIVO -->
+                            <img src="Sello.png" class="sello-publicidad" id="selloPublicidad">
+
+                            <img src="carpeta.png" alt="Carpeta Publicidad" class="carpeta-icono">
+                            <span class="carpeta-hint">¡Haz clic!</span>
+                        </div>
+
+                        <!-- CARRUSEL DE PUBLICIDAD -->
+                        <div class="publicidad-carrusel hidden" id="publicidadCarrusel">
+                            <button class="flecha izquierda" onclick="cambiarPublicidad(-1)">
+                                <i class="fa-solid fa-chevron-left"></i>
+                            </button>
+                            <div class="publicidad-frame">
+                                <img id="imagen-publicidad" src="feria.png" alt="Publicidad">
+                            </div>
+                            <button class="flecha derecha" onclick="cambiarPublicidad(1)">
+                                <i class="fa-solid fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+</div>
+
+
+<!-- SCRIPTS -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dflip/js/dflip.min.js"></script>
+
+<script>
+function toggleMenu(){
+    document.querySelector(".menu").classList.toggle("activo");
+}
+
+function openSection(e, id, card){
+    if(e) e.preventDefault();
+    document.querySelectorAll('.portfolio-section').forEach(sec => sec.classList.add('hidden'));
+    const target = document.getElementById(id);
+    if(target) target.classList.remove('hidden');
+    
+    document.querySelector('.portfolio-box').classList.add('compact');
+    document.querySelector('.portfolio-showcase').classList.add('showcase-open');
+    document.querySelectorAll('.showcase-card').forEach(c => c.classList.remove('active-card'));
+    if(card) card.classList.add('active-card');
+    
+    document.querySelector('.portfolio-content').scrollTo({ top:0, behavior:'smooth' });
+}
+
+// CARRUSEL SUNNY
+let imagenActual = 0;
+const imagenes = ["sunny1.png", "sunny2.png", "sunny3.png", "sunny4.png"];
+function cambiarImagen(direccion){
+    imagenActual += direccion;
+    if(imagenActual < 0) imagenActual = imagenes.length - 1;
+    if(imagenActual >= imagenes.length) imagenActual = 0;
+    document.getElementById("imagen-carrusel").src = imagenes[imagenActual];
+}
+
+// CARRUSEL BMO
+let imagenActualBMO = 0;
+const imagenesBMO = ["Render BMO ridding2.png", "Render BMO ridding.png", "Render3.png", "Render2.png"];
+function cambiarImagenBMO(direccion){
+    imagenActualBMO += direccion;
+    if(imagenActualBMO < 0) imagenActualBMO = imagenesBMO.length - 1;
+    if(imagenActualBMO >= imagenesBMO.length) imagenActualBMO = 0;
+    document.getElementById("imagen-carrusel-bmo").src = imagenesBMO[imagenActualBMO];
+}
+
+// ANIMACIÓN SUNNY
+const framesStickerSunny = ["S3.png", "S0.png", "S1.png", "S2.png"];
+let frameActualSunny = 0;
+setInterval(() => {
+    const sticker = document.getElementById("stickerSunny");
+    if(sticker){
+        frameActualSunny++;
+        if(frameActualSunny >= framesStickerSunny.length) frameActualSunny = 0;
+        sticker.src = framesStickerSunny[frameActualSunny];
+    }
+}, 350);
+
+// SECCIÓN PUBLICIDAD
+let carpetaAbierta = false;
+let publicidadActual = 0;
+const imagenesPublicidad = ["feria.png", "Lentes1.jpeg", "Lentes2.jpeg", "Lentes3.jpeg", "Lentes4.jpeg", "galleta.png", "fresa.png", "malteada.png", "Primavera.png", "Mercadito.png" ];
+
+function abrirCarpeta() {
+
+    const wrapper =
+    document.getElementById(
+    "carpetaWrapper"
+    );
+
+    const carrusel =
+    document.getElementById(
+    "publicidadCarrusel"
+    );
+
+    if (!carpetaAbierta) {
+
+        wrapper.classList.add(
+        "abierta"
+        );
+
+        carrusel.classList.remove(
+        "hidden"
+        );
+
+        setTimeout(() => {
+
+            carrusel.classList.add(
+            "visible"
+            );
+
+            /* ← mostrar sello
+               para la imagen inicial */
+
+            actualizarSello(
+            imagenesPublicidad[
+            publicidadActual
+            ]);
+
+        }, 10);
+
+        carpetaAbierta = true;
+
+    }
+
+    else {
+
+        cambiarPublicidad(1);
+
+    }
+
+}
+
+function cambiarPublicidad(direccion) {
+
+    publicidadActual += direccion;
+
+    if (publicidadActual < 0) {
+        publicidadActual = imagenesPublicidad.length - 1;
+    }
+
+    if (publicidadActual >= imagenesPublicidad.length) {
+        publicidadActual = 0;
+    }
+
+    const img =
+    document.getElementById(
+    "imagen-publicidad"
+    );
+
+    img.style.opacity = 0;
+
+    setTimeout(() => {
+
+        img.src =
+        imagenesPublicidad[
+        publicidadActual
+        ];
+
+        img.style.opacity = 1;
+
+        /* ← activar sello */
+        actualizarSello(
+        imagenesPublicidad[
+        publicidadActual
+        ]);
+
+    }, 200);
+
+}
+
+
+
+// =====================================
+// ACTIVAR / OCULTAR SELLO
+// =====================================
+
+function actualizarSello(nombreImagen){
+
+const sello =
+document.getElementById(
+"selloPublicidad"
+);
+
+/* SOLO desaparece en estas */
+
+const ocultarEn = [
+
+"malteada.png",
+
+"fresa.png",
+
+"galleta.png"
+
+];
+
+const ocultar =
+
+ocultarEn.includes(
+nombreImagen
+);
+
+/* visible en todas las demás */
+
+sello.classList.toggle(
+"visible",
+!ocultar
+);
+
+}
+
+
+
+
+
+
+
+
+// SECCIÓN ILUSTRACIÓN (INSPIRACIÓN MUSICAL)
+
+const gallery =
+document.querySelector(
+".music-gallery"
+);
+
+const albums =
+document.querySelectorAll(".album");
+
+const players =
+document.querySelectorAll(".selector");
+
+
+players.forEach(player=>{
+
+    player.addEventListener("click",()=>{
+
+        mostrarAlbum(
+            Number(player.dataset.album)
+        );
+
+    });
+
+});
+
+
+
+
+function mostrarAlbum(i){
+
+    albums.forEach(album=>{
+        album.classList.remove("active");
+    });
+
+    players.forEach(player=>{
+
+        player.classList.remove(
+            "active-player",
+            "active-bla",
+            "active-cracker"
+        );
+
+    });
+
+    /* mostrar álbum */
+    albums[i].classList.add("active");
+
+    
+/* reiniciar efecto líquido */
+
+gallery.classList.remove(
+"liquid-burst",
+"bla"
+);
+
+/* fuerza reinicio */
+void gallery.offsetWidth;
+
+/* color */
+
+if(i === 1){
+
+gallery.classList.add(
+"bla"
+);
+
+}
+
+/* activar explosión */
+
+gallery.classList.add(
+"liquid-burst"
+);
+
+/* quitar clase cuando termine */
+
+setTimeout(()=>{
+
+gallery.classList.remove(
+"liquid-burst"
+);
+
+},1900);
+
+
+    /* reproductor activo */
+    players.forEach(player=>{
+
+        if(
+            Number(player.dataset.album) === i
+        ){
+
+            player.classList.add(
+                "active-player"
+            );
+
+            if(i === 0){
+
+                player.classList.add(
+                    "active-cracker"
+                );
+
+            }else{
+
+                player.classList.add(
+                    "active-bla"
+                );
+
+            }
+
+        }
+
+    });
+
+}
+
+mostrarAlbum(0);
+
+// ======================================================
+// TERCER APARTADO — CAMBIO INSTANTÁNEO DE COLOR
+// ======================================================
+
+document
+.querySelectorAll(".reproductor-animado")
+.forEach((reproductor)=>{
+
+const imagenes =
+reproductor.querySelectorAll(".reproductor-img");
+
+let actual = 0;
+
+setInterval(()=>{
+
+imagenes[actual]
+.classList
+.remove("active");
+
+actual =
+(actual + 1)
+%
+imagenes.length;
+
+imagenes[actual]
+.classList
+.add("active");
+
+}, 180);
+
+});
+
+</script>
+
+<script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+</body>
+</html>

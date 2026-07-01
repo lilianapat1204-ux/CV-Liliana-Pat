@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contacto | Liliana Pat</title>
+<link rel="icon" href="inicial.png" type="image/png">
+
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="contacto.css">
+<link rel="stylesheet" href="mobile.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<div class="contenedor contacto-page">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <img src="Inicial.png" alt="Iniciales">
+        </div>
+
+        <div class="menu">
+
+            <a href="index.html" class="menu-item">
+                <i class="fa-solid fa-house"></i>
+                <span class="menu-text">Inicio</span>
+            </a>
+
+            <a href="portafolio.html" class="menu-item">
+                <i class="fa-solid fa-book"></i>
+                <span class="menu-text">Portafolio</span>
+            </a>
+
+            <a href="contacto.html" class="menu-item active">
+                <i class="fa-solid fa-envelope"></i>
+                <span class="menu-text">Contacto</span>
+            </a>
+
+            <div class="menu-item" onclick="toggleMenu()">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- CONTENIDO CONTACTO -->
+    <main class="contacto-main">
+
+        <div class="contacto-box">
+
+            <img src="personaje.png" class="contacto-personaje">
+
+            <div class="contacto-info">
+                <h1>CONTACTO</h1>
+
+                <p>
+                    <i class="fa-solid fa-envelope"></i>
+                    lilianapat1204@gmail.com
+                  </p>
+
+                
+<p>
+    <i class="fa-solid fa-mobile-screen-button"></i>
+
+    <a
+        href="https://wa.me/529996707312"
+        target="_blank"
+        class="whatsapp-link"
+    >
+        999 670 7312
+    </a>
+</p>
+
+            </div>
+
+       <form id="formulario" class="contacto-form">
+
+    <h2>LET'S WORK TOGETHER!</h2>
+
+    <div class="campo">
+        <label>NOMBRE:</label>
+        <input
+            type="text"
+            id="nombre"
+            name="nombre"
+            required
+        >
+    </div>
+
+    <div class="campo">
+        <label>CORREO:</label>
+        <input
+            type="email"
+            id="correo"
+            name="correo"
+            required
+        >
+    </div>
+
+    <div class="campo textarea">
+        <label>MENSAJE:</label>
+        <textarea
+            id="mensaje"
+            name="mensaje"
+            required
+        ></textarea>
+    </div>
+
+    <div class="botones">
+        <button type="submit">ENVIAR</button>
+        <button type="reset">BORRAR</button>
+    </div>
+
+</form>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script>
+function toggleMenu(){
+    document.querySelector(".menu").classList.toggle("activo");
+}
+
+const url = "https://script.google.com/macros/s/AKfycbyY-POPcvKFyEViaf7nwisWSbHccVrBLIqPLFse7JBRYZcMO2gUPyJicoCGKOdPxctCdA/exec";
+
+document.getElementById("formulario").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    const datos = {
+        nombre: document.getElementById("nombre").value,
+        correo: document.getElementById("correo").value,
+        mensaje: document.getElementById("mensaje").value
+    };
+
+    fetch(url,{
+        method:"POST",
+        body: JSON.stringify(datos)
+    })
+    .then(res => res.text())
+    .then(data=>{
+        alert("Registro enviado correctamente");
+        document.getElementById("formulario").reset();
+    })
+    .catch(error=>{
+        alert("Error al enviar registro");
+        console.error(error);
+    });
+});
+</script>
+
+
+
+</body>
+</html>

@@ -1,0 +1,2128 @@
+/* =========================================================
+   PORTAFOLIO
+========================================================= */
+
+.portfolio-page {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    height: 85vh;
+    max-height: 820px;
+    gap: 0;
+}
+
+.portfolio-main {
+    padding: 25px;
+    height: 100%;
+    overflow: hidden;
+}
+
+.portfolio-box {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 30px;
+    background: url("liquido.png") top center / 100% auto no-repeat, #ececec;
+    transition: background 0.5s ease;
+}
+
+.portfolio-content {
+    position: relative;
+    z-index: 3;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 40px 50px 40px 50px;
+    margin-top: 0;
+    scrollbar-width: thin;
+    scrollbar-color: #8fd7d1 transparent;
+}
+
+/* Scrollbar Personalizado */
+.portfolio-content::-webkit-scrollbar { width: 8px; }
+.portfolio-content::-webkit-scrollbar-track { background: transparent; }
+.portfolio-content::-webkit-scrollbar-thumb {
+    background: #8fd7d1;
+    border-radius: 10px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+}
+
+/* HEADER */
+.visual-header {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding-top: 40px;
+}
+
+.visual-header h1 {
+    font-size: 70px;
+    line-height: 1;
+    color: #434a49;
+    font-family: 'StretchPro';
+    font-weight: 100;
+    letter-spacing: 4px;
+    margin-bottom: 8px;
+}
+
+.firma-portafolio {
+    width: 220px;
+    margin: 0 auto -10px auto;
+    display: block;
+    opacity: .95;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,.12));
+    transition: .3s ease;
+}
+
+.firma-portafolio:hover { transform: scale(1.03) rotate(-2deg); }
+
+/* MENÚ VISUAL */
+.portfolio-showcase {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 22px;
+    flex-wrap: nowrap;
+    margin-top: 70px;
+    transition: all 0.5s ease;
+}
+
+.showcase-card {
+    position: relative;
+    width: 185px;
+    height: 240px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    transition: .35s ease;
+    padding-bottom: 20px;
+}
+
+.portfolio-showcase:not(.showcase-open) .showcase-card:hover { transform: translateY(-10px); }
+
+.showcase-bg {
+    position: absolute;
+    bottom: 80px;
+    width: 83%;
+    height: 120px;
+    border-radius: 28px;
+    background: #434a49;
+    box-shadow: 0 14px 24px rgba(0,0,0,.16);
+}
+
+.showcase-card img {
+    position: relative;
+    z-index: 2;
+    width: 240px;
+    margin-bottom: 70px;
+    transition: .35s ease;
+    filter: drop-shadow(0 10px 10px rgba(0,0,0,.18));
+}
+
+.showcase-card:hover img { transform: scale(1.08); }
+
+.showcase-card h3 {
+    position: absolute;
+    bottom: 90px;
+    z-index: 2;
+    color: white;
+    font-size: 17px;
+    text-align: center;
+    text-transform: uppercase;
+    font-weight: normal;
+    font-family: var(--font-title);
+    line-height: 1.1;
+}
+
+/* MODO COMPACTO */
+.portfolio-box.compact {
+    background: linear-gradient(180deg, #ffffff 0%, #f3f3f3 45%, #86c4b7 100%);
+}
+
+.portfolio-box.compact .visual-header { display: none; }
+
+.portfolio-showcase.showcase-open {
+    width: calc(100% - 40px);
+    height: 110px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 18px;
+    padding: 0 25px;
+    margin: 20px auto 0 auto;
+    border-radius: 25px;
+    background: #bdefff;
+    overflow: visible;
+    position: relative;
+    z-index: 10;
+    box-shadow: 0 8px 20px rgba(0,0,0,.08);
+}
+
+.showcase-open .showcase-bg { display: none; }
+
+.showcase-open .showcase-card {
+    width: 70px;
+    height: 70px;
+    padding: 0;
+    margin: 0;
+    transform: none;
+    order: 2;
+}
+
+.showcase-open .showcase-card img {
+    width: 100px;
+    margin: 0;
+    top: 0;
+    left: 0;
+    filter: none;
+    object-fit: contain;
+}
+
+.showcase-open .showcase-card:not(.active-card) h3 { display: none; }
+
+.showcase-open .showcase-card.active-card {
+    order: 1;
+    margin-right: auto;
+    min-width: 320px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.showcase-open .showcase-card.active-card img {
+    position: absolute;
+    left: 0;
+    width: 260px;
+    transform: translate(-32px, -55px);
+}
+
+.showcase-open .showcase-card.active-card h3 {
+    position: absolute;
+    left: 230px;
+    top: 11%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    color: white;
+    text-align: left;
+    font-family: 'StretchPro';
+    font-size: 16px;
+}
+
+.showcase-open .showcase-card.active-card h3::before {
+    content: "PORTAFOLIO";
+    font-family: 'ImpactCustom';
+    font-size: 55px;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+    display: block;
+}
+
+/* SECCIONES */
+.hidden { display: none; }
+
+.portfolio-section h2 {
+    font-size: 55px;
+    color: #434a49;
+    font-family: var(--font-title);
+    margin-bottom: 30px;
+}
+
+
+/* =========================================================
+   ETIQUETAS EN MENÚ COMPACTO
+========================================================= */
+
+/* necesario para posicionar la etiqueta */
+.showcase-open .showcase-card{
+    position:relative;
+}
+
+
+/* Texto oculto por defecto */
+.showcase-open .showcase-card:not(.active-card)::after{
+
+    content: attr(data-label);
+
+    position:absolute;
+
+    left:50%;
+    top:72px;
+
+    transform:
+    translateX(-50%)
+    translateY(-8px);
+
+    padding:5px 10px;
+
+    border-radius:9px;
+
+    background:#66d4d0;
+
+    color:white;
+
+    font-size:10px;
+
+    font-family:'StretchPro';
+
+    letter-spacing:.5px;
+
+    white-space:nowrap;
+
+    opacity:0;
+
+    pointer-events:none;
+
+    transition:
+    opacity .25s ease,
+    transform .25s ease;
+
+    z-index:50;
+
+}
+
+
+/* aparece al pasar el cursor */
+
+.showcase-open
+.showcase-card:not(.active-card):hover::after{
+
+    opacity:1;
+
+    transform:
+    translateX(-50%)
+    translateY(0);
+
+}
+
+
+
+
+
+
+
+/* MODELADO 3D */
+.modelado-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr 1fr;
+    gap: 35px;
+    align-items: center;
+    margin-top: 35px;
+}
+
+.viewer-card {
+    height: 330px;
+    border-radius: 35px;
+    background: #f7f7f7;
+    box-shadow: inset 0 2px 8px rgba(255,255,255,.9), 0 10px 20px rgba(0,0,0,.08);
+    overflow: hidden;
+    position: relative;
+}
+
+.viewer-card model-viewer { width: 100%; height: 100%; }
+
+.carousel-card {
+    position: relative;
+    height: 330px;
+    border-radius: 35px;
+    overflow: hidden;
+    background: #f7f7f7;
+    box-shadow: inset 0 2px 8px rgba(255,255,255,.9), 0 10px 20px rgba(0,0,0,.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.carousel-card img { width: 90%; height: 90%; border-radius: 25px; object-fit: cover; }
+
+.flecha {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 25px;
+    height: 25px;
+    border: none;
+    border-radius: 50%;
+    background: white;
+    color: #434a49;
+    cursor: pointer;
+    font-size: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,.12);
+    z-index: 5;
+    transition: .25s ease;
+}
+
+.flecha:hover { transform: translateY(-50%) scale(1.08); background: #dffffb; }
+.flecha.izquierda { left: 15px; }
+.flecha.derecha { right: 15px; }
+
+.info-card-modelado {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    padding-top: 10px;
+    transform: translateY(73px);
+}
+
+.info-card-modelado h2 { font-size: 12px; line-height: 1.5; color: #81c4bb; font-family: 'StretchPro'; text-align: center; margin-bottom: 5px; letter-spacing: 1px; text-transform: uppercase; }
+
+.info-card-modelado h1 {
+    position: relative;
+    z-index: 5;
+    font-size: 46px;
+    line-height: .8;
+    color: #ade4d8;
+    font-family: 'OhChewy';
+    letter-spacing: 2px;
+    text-align: center;
+    margin-bottom: -20px;
+    -webkit-text-stroke: 12px white;
+    paint-order: stroke fill;
+    filter: drop-shadow(0 6px 10px rgba(0,0,0,.10));
+    transform: translateY(6px);
+}
+
+.preview-box {
+    width: 100%;
+    height: 150px;
+    border-radius: 35px;
+    overflow: hidden;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    position: relative;
+    z-index: 1;
+}
+
+.preview-box img { width: 100%; height: 100%; border-radius: 25px; display: block; }
+
+.paleta-modelado {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: nowrap;
+    margin-top: 10px;
+    width: 100%;
+}
+
+.paleta-modelado span {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    color: white;
+    font-family: 'OhChewy';
+    box-shadow: 0 6px 12px rgba(0,0,0,.08);
+    cursor: pointer;
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.paleta-modelado span:hover { transform: scale(1.15); box-shadow: 0 10px 18px rgba(0,0,0,.15); }
+
+@media(max-width:1200px){
+    .modelado-grid { grid-template-columns: 1fr; gap: 25px; }
+    .viewer-card { height: 420px; }
+    .carousel-card { height: 350px; }
+    .info-card-modelado h1 { font-size: 55px; }
+}
+
+.modelado-bmo {
+    margin-top: 90px;
+    padding-top: 50px;
+    border-top: 2px solid rgba(0,0,0,.08);
+    margin-bottom: 0;
+}
+
+.modelado-grid.dos-columnas { grid-template-columns: 1.1fr .8fr; align-items: stretch; }
+
+.info-bmo { position: relative; transform: translate(10px, 110px); }
+
+.bmo-columna-derecha-agrupada {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+
+.carousel-bmo-interno {
+    width: 270px;
+    height: 170px;
+    margin-top: 120px;
+    transform: translateX(8px);
+}
+
+.bmo-columna-izquierda { display: flex; flex-direction: column; gap: 15px; }
+
+.paleta-bmo { margin-top: 0; justify-content: center; }
+
+.titulo-bmo-sticker {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+.sticker-bmo {
+    position: absolute;
+    top: -155px;
+    right: 50px;
+    width: 170px;
+    transform: rotate(3deg);
+    transition: .35s ease;
+    z-index: 3;
+}
+
+.sticker-bmo:hover { transform: rotate(3deg) scale(1.05); }
+
+.bmo-paleta-izquierda {
+    position: absolute;
+    top: -97px;
+    right: 215px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    z-index: 10;
+}
+
+.bmo-paleta-derecha {
+    position: absolute;
+    top: -97px;
+    right: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    z-index: 10;
+}
+
+.bmo-paleta-izquierda span,
+.bmo-paleta-derecha span {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 4px solid white;
+    box-shadow: 0 6px 12px rgba(0,0,0,.12);
+    transition: transform .25s ease, box-shadow .25s ease;
+    cursor: pointer;
+}
+
+.bmo-paleta-izquierda span:hover,
+.bmo-paleta-derecha span:hover { transform: scale(1.15); box-shadow: 0 10px 18px rgba(0,0,0,.18); }
+
+.sticker-sunny {
+    position: absolute;
+    top: -140px;
+    right: 40px;
+    width: 155px;
+    transform: rotate(0deg);
+    z-index: 5;
+    filter: drop-shadow(0 8px 10px rgba(0,0,0,.15));
+    transition: transform .25s ease;
+}
+
+.sticker-sunny:hover { transform: rotate(0deg) scale(1.05); }
+
+
+
+=========================================================
+
+
+/* DISEÑO EDITORIAL */
+
+.editorial-grid { 
+    display: grid; 
+    gap: 40px; 
+    padding: 20px 10px 50px; 
+}
+
+.pdf-card { 
+    flex-direction: column;
+    background: #f7f7f7;
+    border-radius: 45px;
+    padding: 50px 40px;
+    box-shadow: inset 0 2px 8px rgba(255,255,255,.9 ), 0 10px 20px rgba(0,0,0,.08);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+/* Ajuste fino para las miniaturas de DearFlip */
+._df_thumb {
+    width: 180px !important;
+    height: 250px !important;
+    border-radius: 15px !important;
+    overflow: hidden !important;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15) !important;
+    transition: transform 0.3s ease, box-shadow 0.3s ease !important;
+}
+
+/* Efecto al pasar el cursor */
+._df_thumb:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.25) !important;
+}
+
+
+/* Contenedor para alinear las revistas horizontalmente */
+.revistas-container {
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    flex-wrap: wrap;
+    width: 100%;
+}
+
+/* Contenedor individual de cada revista */
+.revista-wrapper {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 180px;
+}
+
+/* Estilo de la sinopsis (oculta hasta pasar el cursor ) */
+.sinopsis {
+    margin-top: 15px;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.3s ease;
+    pointer-events: none;
+}
+
+.sinopsis p {
+    font-family: 'BerlinSans', sans-serif; 
+    font-size: 11px;
+    color: #86c4b7;
+    line-height: 1.4;
+    margin: 0;
+}
+
+/* EFECTO HOVER: Al pasar el cursor por la revista, se muestra la sinopsis */
+.revista-wrapper:hover .sinopsis {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* La revista sube un poco al pasar el cursor */
+.revista-wrapper:hover ._df_thumb {
+    transform: translateY(-5px);
+}
+
+
+
+=========================================================
+
+
+/* PUBLICIDAD */
+
+.publicidad-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 500px;
+    position: relative;
+    padding: 20px;
+    overflow: visible;
+}
+
+.carpeta-wrapper {
+    position: relative;
+    cursor: pointer;
+    transition: all 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    perspective: 1000px;
+    margin-top: 80px;
+}
+
+/* Contenedor de imágenes que asoman */
+.carpeta-preview-imgs {
+    position: absolute;
+    top: 20px;
+    width: 180px;
+    height: 140px;
+    z-index: -1;
+    transition: all 0.5s ease;
+    opacity: 0;
+}
+
+.preview-img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 2px solid white;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Posiciones iniciales de las imágenes (apiladas) */
+.preview-img.p1 { transform: rotate(-5deg); z-index: 3; }
+.preview-img.p2 { transform: rotate(0deg); z-index: 2; }
+.preview-img.p3 { transform: rotate(5deg); z-index: 1; }
+
+/* EFECTO HOVER: Las imágenes asoman */
+.carpeta-wrapper:not(.abierta):hover .carpeta-preview-imgs {
+    opacity: 1;
+    transform: translateY(-40px);
+}
+
+.carpeta-wrapper:not(.abierta):hover .preview-img.p1 { transform: translate(-30px, -15px) rotate(-15deg); }
+.carpeta-wrapper:not(.abierta):hover .preview-img.p2 { transform: translate(0, -25px) rotate(0deg); }
+.carpeta-wrapper:not(.abierta):hover .preview-img.p3 { transform: translate(30px, -15px) rotate(15deg); }
+
+/* Efecto en la carpeta misma al hacer hover */
+.carpeta-wrapper:not(.abierta):hover .carpeta-icono {
+    transform: scale(1.02) rotateX(10deg);
+    filter: drop-shadow(0 20px 40px rgba(0,0,0,0.3));
+}
+
+.carpeta-icono {
+    width: 350px;
+    filter: drop-shadow(0 15px 30px rgba(0,0,0,0.2));
+    animation: carpetaViva 2.5s infinite ease-in-out;
+    transform-origin: bottom center;
+}
+
+/* Animación más llamativa: Latido + Salto + Rotación */
+@keyframes carpetaViva {
+    0%, 100% { transform: scale(1) rotate(0deg) translateY(0); }
+    25% { transform: scale(1.1) rotate(-3deg) translateY(-10px); }
+    50% { transform: scale(1.05) rotate(3deg) translateY(0); }
+    75% { transform: scale(1.1) rotate(-1deg) translateY(-5px); }
+}
+
+.carpeta-hint {
+    margin-top: 20px;
+    font-family: 'StretchPro';
+    font-size: 14px;
+    color: white;
+    font-weight: bold;
+    animation: fadeHint 1.5s infinite alternate;
+}
+
+@keyframes fadeHint {
+    from { opacity: 0.4; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1.05); }
+}
+
+/* Estado cuando la carpeta se abre */
+.carpeta-wrapper.abierta {
+    transform: translateX(-240px) translateY(-30px) scale(0.70) rotate(-5deg);
+}
+
+.carpeta-wrapper.abierta .carpeta-hint {
+    display: none;
+}
+
+/* Carrusel de Publicidad Proporcional */
+.publicidad-carrusel {
+    position: absolute;
+    right: 50px;
+    top: 57%;
+    transform: translate(100px, -60%);
+    width: 450px;
+    height: 350px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.publicidad-carrusel.visible {
+    opacity: 1;
+    transform: translate(0, -60%);
+}
+
+/* Eliminamos el contenedor blanco, dejamos que la imagen flote */
+.publicidad-frame {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    box-shadow: none;
+}
+
+.publicidad-frame img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 15px;
+    filter: drop-shadow(0 20px 40px rgba(0,0,0,0.25));
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.publicidad-frame img:hover {
+    transform: scale(1.02);
+}
+
+/* Ajuste de flechas para que floten sobre la imagen */
+.publicidad-carrusel .flecha {
+    background: rgba(255, 255, 255, 0.9);
+    width: 35px;
+    height: 35px;
+    font-size: 16px;
+    z-index: 15;
+}
+
+.publicidad-carrusel .flecha.izquierda {
+    left: 40px;
+}
+
+.publicidad-carrusel .flecha.derecha {
+    right: 40px;
+}
+
+
+
+/* =========================================================
+   SELLO SOBRE CARPETA
+========================================================= */
+
+.sello-publicidad{
+
+position:absolute;
+
+top:30px;
+
+left:50%;
+
+transform:
+translateX(-50%)
+scale(.7)
+rotate(-8deg);
+
+width:180px;
+
+opacity:0;
+
+pointer-events:none;
+
+z-index:30;
+
+transition:
+opacity .35s ease,
+transform .45s ease;
+
+filter:
+drop-shadow(
+0 8px 16px
+rgba(0,0,0,.18)
+);
+
+}
+
+
+/* visible */
+
+.sello-publicidad.visible{
+
+opacity:1;
+
+transform:
+translateX(-50%)
+scale(1)
+rotate(-8deg);
+
+animation:
+aparecerSello .45s ease;
+
+}
+
+
+@keyframes aparecerSello{
+
+0%{
+
+opacity:0;
+
+transform:
+translateX(-50%)
+scale(1.4)
+rotate(-14deg);
+
+}
+
+100%{
+
+opacity:1;
+
+transform:
+translateX(-50%)
+scale(1)
+rotate(-8deg);
+
+}
+
+}
+
+=========================================================
+/* ILUSTRACIÓN */
+
+
+.ilustracion-container {
+            width: 120%;
+            padding: 100px 0;
+            display: flex;
+            justify-content: center;
+            background: #f7f7f7;
+            border-radius: 40px;
+        }
+
+        .ilustracion-row {
+            display: flex;
+            gap: 60px;
+            justify-content: center;
+        }
+
+        .ilustracion-item {
+            position: relative;
+            width: 160px;
+            height: 160px;
+        }
+
+        .ilustracion-item img {
+    position: absolute;
+    top: 80%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    transition: none !important;
+}
+
+        /* Imagen BN: Tamaño base */
+        .img-bw {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 15px;
+            opacity: 1;
+            z-index: 1;
+        }
+
+        /* Imagen Color (con marco): Más grande para que sobresalga */
+        .img-color {
+            width: 240px;
+            height: auto;
+            opacity: 0;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        /* Tiempos de retraso sincronizados */
+        .item1 .img-color { animation: activarMarcoDinamico 24s infinite cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .item2 .img-color { animation: activarMarcoDinamico 24s infinite 6s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .item3 .img-color { animation: activarMarcoDinamico 24s infinite 12s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .item4 .img-color { animation: activarMarcoDinamico 24s infinite 18s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+
+
+/* ANIMACIÓN DINÁMICA: Pop, Pulse y Salida Elástica */
+@keyframes activarMarcoDinamico {
+    0% { 
+        opacity: 0; 
+        transform: translate(-50%, -50%) scale(0.8); 
+    }
+    2% {
+        opacity: 1; 
+        transform: translate(-50%, -50%) scale(1.1); 
+    }
+    5% {
+        transform: translate(-50%, -50%) scale(1); 
+    }
+    10%, 15%, 20% {
+        transform: translate(-50%, -50%) scale(1.03); 
+    }
+    12%, 17% { 
+        transform: translate(-50%, -50%) scale(1); 
+    }
+    20.8% { 
+        opacity: 1; 
+        transform: translate(-50%, -50%) scale(1); 
+    }
+    23% {
+        opacity: 0; 
+        transform: translate(-50%, -50%) scale(0.5) rotate(5deg); 
+    }
+    100% { 
+        opacity: 0; 
+    }
+}
+
+
+/* =========================================================
+   INSPIRACIÓN MUSICAL
+========================================================= */
+
+.music-gallery{
+    margin-top:140px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+
+.music-gallery h2{
+
+    margin-bottom:45px;
+
+    font-family:'ImpactCustom';
+
+    color:#434a49;
+
+    font-size:50px;
+}
+
+
+
+
+/* =========================================================
+   SLIDER
+========================================================= */
+
+.album-slider{
+
+    width:100%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:40px;
+}
+
+
+/* =========================================================
+   ESCENARIO
+========================================================= */
+
+.album-stage{
+
+    width:1100px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    overflow:visible;
+
+    position:relative;
+
+    right: -240px;
+
+}
+/* =========================================================
+   ALBUM (REPRODUCTOR IZQ + DISCO DER)
+========================================================= */
+
+.album{
+
+    display:none;
+
+    flex-direction:row;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:120px;
+
+    width:100%;
+
+}
+
+
+/* álbum visible */
+
+.album.active{
+
+    display:flex;
+
+}
+
+/* =========================================================
+   TARJETA DISCO
+========================================================= */
+
+.vinyl-card{
+
+    position:relative;
+
+    width:430px;
+    height:330px;
+
+    cursor:pointer;
+
+    transition:
+        transform .55s ease;
+
+    transform-origin:center;
+}
+
+
+/* =========================================================
+   PORTADA
+========================================================= */
+
+.cover{
+
+    position:absolute;
+
+    left:-27px;
+    top:0;
+
+    width:290px;
+
+    z-index:5;
+
+    transition:
+        transform .55s ease;
+
+    filter:
+        drop-shadow(
+            0 10px 18px rgba(0,0,0,.16)
+        );
+}
+
+
+/* =========================================================
+   DISCO
+========================================================= */
+
+.vinyl{
+
+    position:absolute;
+    top:44px;
+
+
+    left:110px;
+
+    width:200px;
+
+    z-index:2;
+
+    animation:
+        spin 10s linear infinite;
+
+    transition:
+        left .55s ease,
+        transform .55s ease;
+
+    filter:
+        drop-shadow(
+            0 10px 14px rgba(0,0,0,.12)
+        );
+}
+
+
+/* =========================================================
+   HOVER
+========================================================= */
+
+.vinyl-card:hover{
+
+    transform:
+        scale(1.12);
+}
+
+
+/* carátula izquierda */
+
+.vinyl-card:hover .cover{
+
+    transform:
+        translateX(-38px)
+        rotate(-9deg);
+}
+
+
+/* disco derecha */
+
+.vinyl-card:hover .vinyl{
+
+    left:190px;
+
+    transform:
+        rotate(12deg);
+}
+
+
+
+
+
+/* =========================================================
+   GIRO DISCO
+========================================================= */
+
+@keyframes spin{
+
+    from{
+        rotate:0deg;
+    }
+
+    to{
+        rotate:360deg;
+    }
+}
+
+
+/* =========================================================
+   REPRODUCTORES — ESTILO EXACTO REFERENCIA (CORREGIDO)
+========================================================= */
+
+.music-selector {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 360px;
+   
+}
+
+/* Tarjeta principal */
+.player-ui {
+    width: 80%;
+    height: 120px;
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.25s ease;
+    right: -150px;
+    top: -310px;
+}
+
+
+.player-ui:hover {
+    transform: translateY(-3px);
+}
+
+/* Cuerpo de la tarjeta (fondo blanco/gris) */
+.player-inner {
+
+    position:relative;
+
+    height:100%;
+
+    background:#f5f5f5;
+
+    border-radius:25px;
+
+    display:flex;
+
+    overflow:visible;
+
+    box-shadow:
+    0 6px 14px rgba(0,0,0,.06);
+
+    z-index:2;
+
+}
+
+
+/* Franja de color a la izquierda (sobresale ligeramente) */
+.player-ui::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:-10px;
+
+    top:0;
+
+    width:58px;
+
+    height:100%;
+
+    border-radius:28px;
+
+    z-index:-1;
+
+}
+
+/* Colores según álbum activo */
+.active-cracker::before{
+
+    background:#ef9a89;
+
+}
+
+.active-bla::before{
+
+    background:#1fd0c9;
+
+}
+
+/* =========================================================
+   LADO IZQUIERDO (texto, barra, controles)
+========================================================= */
+.player-left {
+    flex: 1;
+    padding: 14px 0 14px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    z-index: 2;
+}
+
+/* Info canción */
+.song-info h4 {
+    margin: 0;
+    font-size: 16px;
+    font-family: 'StretchPro', sans-serif;
+    font-weight: 600;
+    line-height: 1.2;
+    color: #2c2c2e;
+}
+.song-info span {
+    display: block;
+    margin-top: -3px;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    font-family: 'StretchPro', sans-serif;
+    color: #6c6c70;
+}
+
+/* Barra de progreso */
+.progress {
+    margin-top: 12px;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    width:68%;
+}
+
+.time-current,
+.time-total {
+    font-size: 10px;
+    font-family: monospace;
+    color: #8e8e93;
+}
+.song-line {
+    flex: 1;
+    height: 4px;
+    border-radius: 4px;
+    background: #d9d9e3;
+    position: relative;
+}
+.song-line::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 45%;
+    height: 100%;
+    border-radius: 4px;
+}
+/* Círculo en la barra (igual a la referencia) */
+.song-line::after {
+    content: "";
+    position: absolute;
+    left: 45%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: inherit;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+}
+
+.active-cracker .song-line::before,
+.active-cracker .song-line::after {
+    background: #d97d6d;
+}
+.active-bla .song-line::before,
+.active-bla .song-line::after {
+    background: #2ca8b7;
+}
+
+/* Controles */
+.controls{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:18px;
+
+    margin-top:6px;
+
+    width:100%;
+
+    padding-right:105px;
+
+}
+
+
+.controls i {
+    font-size: 12px;
+    color: #6c6c70;
+    transition: 0.2s;
+    cursor: default;
+}
+.active-cracker .controls i {
+    color: #d97d6d;
+}
+.active-bla .controls i {
+    color: #2ca8b7;
+}
+.controls .fa-play {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 15px;
+    background: #6c6c70;
+}
+
+.active-cracker .fa-play {
+    background: #f5b8ae;
+}
+.active-bla .fa-play {
+    background: #a5e8f0;
+}
+
+/* =========================================================
+   LADO DERECHO (disco circular + corazón)
+========================================================= */
+.player-right {
+    position: absolute;
+    right: -32px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 110px;
+    height: 107px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Fondo redondo que envuelve la imagen (para que se vea integrada) */
+.player-right::before {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    background: #f5f5f5;
+    border-radius: 50%;
+    z-index: -1;
+}
+
+/* Imagen del disco (gira) */
+.player-cover {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    object-fit: cover;
+    animation: spinPlayer 20s linear infinite;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.12);
+    border: 2px solid white;
+}
+
+/* Corazón de Spotify (colocado sobre la imagen, a la derecha abajo) */
+.favorite-btn {
+    position: absolute;
+    bottom: 2px;
+    right: 2px;
+    background: white;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 16px;
+    color: transparent;
+    -webkit-text-stroke: 1px #6c6c70;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    transition: 0.2s;
+    z-index: 5;
+}
+
+
+
+.active-cracker .favorite-btn {
+    -webkit-text-stroke-color: #d97d6d;
+}
+
+.active-cracker .favorite-btn:hover {
+background: #f5b8ae;
+    color: white;
+    -webkit-text-stroke: 0;
+    transform: scale(1.1);
+}
+
+.active-bla .favorite-btn {
+    -webkit-text-stroke-color: #2ca8b7;
+}
+
+.active-bla .favorite-btn:hover {
+background: #a5e8f0;
+    color: white;
+    -webkit-text-stroke: 0;
+    transform: scale(1.1);
+}
+
+
+/* Animación de giro del disco */
+@keyframes spinPlayer {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+
+/* =========================================================
+   MARCO LÍQUIDO DECORATIVO (NO AFECTA EL LAYOUT)
+========================================================= */
+
+.music-gallery{
+
+    margin-top:140px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    position:relative;
+
+    z-index:1;
+
+}
+
+
+/* RECTÁNGULO ESTÉTICO */
+
+.music-gallery::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:750px;
+
+    height:350px;
+
+    left:50%;
+
+    top:-25px;
+
+    transform:translateX(-50%);
+
+    border-radius:48px;
+
+    border:3px solid white;
+    
+    background: linear-gradient(to right, #ececec, white);
+
+    pointer-events:none;
+
+    z-index:-2;
+
+    transition:
+    border-color .6s ease;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+
+
+}
+
+.music-gallery.liquid-burst .liquid-layer{
+
+opacity:1;
+
+}
+
+.music-gallery.liquid-burst .liquid-layer::before{
+
+animation:
+bubbleRise 1.8s ease-out;
+
+}
+/* =========================================================
+   BURBUJAS DECORATIVAS
+========================================================= */
+
+/* =========================================================
+   CAPA LÍQUIDA (SIN BURBUJAS)
+========================================================= */
+
+.liquid-layer{
+
+position:absolute;
+
+left:50%;
+
+top:-25px;
+
+width:750px;
+
+height:350px;
+
+transform:translateX(-50%);
+
+border-radius:48px;
+
+overflow:hidden;
+
+pointer-events:none;
+
+z-index:-1;
+
+opacity:0;
+
+}
+
+/* MASA LÍQUIDA */
+
+.liquid-layer::before{
+
+content:"";
+
+position:absolute;
+
+left:-10%;
+bottom:-25%;
+
+width:120%;
+height:150%;
+
+opacity:0;
+
+background:
+
+radial-gradient(
+ellipse at center,
+rgba(239,154,137,.62) 0%,
+rgba(239,154,137,.35) 38%,
+rgba(239,154,137,.12) 58%,
+transparent 78%
+);
+
+filter:
+
+blur(26px)
+contrast(115%)
+saturate(120%);
+
+transform:
+translateY(180px);
+
+border-radius:
+45% 55%
+60% 40%
+/
+55% 45%
+40% 60%;
+
+will-change:
+transform,
+border-radius,
+opacity;
+
+}
+
+/* COLOR MANESKIN */
+
+.music-gallery.bla .liquid-layer::before{
+
+background:
+
+radial-gradient(
+ellipse at center,
+rgba(31,208,201,.62) 0%,
+rgba(31,208,201,.35) 38%,
+rgba(31,208,201,.12) 58%,
+transparent 78%
+);
+
+}
+
+/* ACTIVAR */
+
+.music-gallery.liquid-burst .liquid-layer{
+
+opacity:1;
+
+}
+
+.music-gallery.liquid-burst .liquid-layer::before{
+
+animation:
+liquidFlow 1.7s ease-out;
+
+}
+
+/* =========================================================
+   ANIMACIÓN LÍQUIDA
+========================================================= */
+
+@keyframes liquidFlow{
+
+0%{
+
+opacity:0;
+
+transform:
+translateY(180px);
+
+border-radius:
+45% 55%
+60% 40%
+/
+55% 45%
+40% 60%;
+
+}
+
+20%{
+
+opacity:.9;
+
+transform:
+translateY(100px);
+
+border-radius:
+60% 40%
+35% 65%
+/
+40% 60%
+70% 30%;
+
+}
+
+50%{
+
+transform:
+translateY(20px);
+
+border-radius:
+35% 65%
+55% 45%
+/
+65% 35%
+40% 60%;
+
+}
+
+80%{
+
+opacity:.55;
+
+transform:
+translateY(-40px);
+
+border-radius:
+58% 42%
+72% 28%
+/
+42% 58%
+60% 40%;
+
+}
+
+100%{
+
+opacity:0;
+
+transform:
+translateY(-120px);
+
+border-radius:
+50%;
+
+}
+
+}
+
+
+
+/* =========================================================
+   TERCER APARTADO — REPRODUCTORES + DISCOS
+========================================================= */
+
+.reproductor-discos-container{
+
+    width:100%;
+    max-width:1200px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    gap:20px;
+
+    position:relative;
+
+    margin:-250px auto 0;
+
+    padding:20px 0;
+
+    overflow:visible; /* ← evita cortar discos */
+}
+
+
+/* =========================================================
+   DISCOS
+========================================================= */
+.disco-giratorio{
+
+    width:470px;
+    height:470px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    flex-shrink:0;
+}
+
+
+.disco-giratorio img{
+
+    width:100%;
+    height:100%;
+
+    object-fit:contain;
+
+    animation:
+    giroDisco 10s linear infinite;
+
+    will-change:transform;
+}
+
+@keyframes giroDisco{
+
+    from{
+        transform:rotate(0deg);
+    }
+
+    to{
+        transform:rotate(360deg);
+    }
+
+}
+
+
+/* =========================================================
+   REPRODUCTORES
+========================================================= */
+
+.reproductores-centro{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:-35px; /* ← se acercan entre sí */
+
+    position:relative;
+
+    margin-left:-220px;
+    margin-right:-220px;
+
+    z-index:5;
+}
+
+
+.reproductor-animado{
+
+    position:relative;
+
+    width:400px;
+    height:510px;
+
+    flex-shrink:0;
+}
+
+.reproductor-img{
+
+    position:absolute;
+
+    inset:0;
+
+    width:100%;
+    height:100%;
+
+    object-fit:contain;
+
+    opacity:0;
+
+    /* SIN transición */
+    transition:none;
+
+    backface-visibility:hidden;
+
+    transform:translateZ(0);
+}
+
+
+.reproductor-img.active{
+
+    opacity:1;
+
+}
+
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media(max-width:1024px){
+
+.disco-giratorio{
+
+width:260px;
+height:260px;
+
+}
+
+.reproductores-centro{
+
+gap:70px;
+
+margin:0;
+
+}
+
+}
+
+
+@media(max-width:768px){
+
+.reproductor-discos-container{
+    flex-direction:column;
+}
+
+.reproductores-centro{
+    gap:90px;
+
+    margin-left:205px;
+    margin-right:205px;
+}
+
+} 
+
+
+/* =========================================================
+   CUARTO APARTADO — CARTAS 3D
+========================================================= */
+
+.cartas-ilustracion{
+
+    width:100%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:120px;
+
+    margin-top:-10px;
+
+    padding-bottom:120px;
+
+}
+
+
+
+.card-3d-container{
+
+    width:290px;
+
+    height:390px;
+
+    perspective:1500px;
+
+    position:relative;
+
+    flex-shrink:0;
+}
+
+
+
+.card-3d{
+
+    width:100%;
+
+    height:100%;
+
+    position:relative;
+
+    transform-style:preserve-3d;
+}
+
+
+
+.card-face{
+
+    position:absolute;
+
+    inset:0;
+
+    backface-visibility:hidden;
+}
+
+
+
+.card-face img{
+
+    width:100%;
+
+    height:100%;
+
+    object-fit:contain;
+
+    display:block;
+
+    filter:
+    drop-shadow(
+    0 18px 26px
+    rgba(0,0,0,.18)
+    );
+}
+
+
+
+.front{
+transform:rotateY(0deg);
+}
+
+.back{
+transform:rotateY(180deg);
+}
+
+
+
+.card-3d{
+
+animation:
+girarCarta 10s linear infinite,
+flotarCarta 4s ease-in-out infinite;
+
+}
+
+
+
+/* Ambas cartas sincronizadas */
+
+.carta-b .card-3d{
+
+animation-delay:
+0s,
+0s;
+
+}
+
+
+@keyframes girarCarta{
+
+0%{
+transform:
+rotateY(0deg);
+}
+
+40%{
+transform:
+rotateY(180deg);
+}
+
+60%{
+transform:
+rotateY(180deg);
+}
+
+100%{
+transform:
+rotateY(360deg);
+}
+
+}
+
+
+
+@keyframes flotarCarta{
+
+0%{
+translate:0 0;
+}
+
+50%{
+translate:0 -14px;
+}
+
+100%{
+translate:0 0;
+}
+
+}
+
+
+
+@media(max-width:768px){
+
+.cartas-ilustracion{
+
+flex-direction:column;
+
+gap:40px;
+
+margin-top:-80px;
+
+}
+
+.card-3d-container{
+
+width:260px;
+
+height:370px;
+
+}
+
+}
+
+

@@ -1,0 +1,1426 @@
+/* ==========================================================================
+   MOBILE.CSS - DISEÑO EXCLUSIVO PARA DISPOSITIVOS MÓVILES
+   Este archivo se activa solo en pantallas menores a 768px.
+   ========================================================================== */
+
+/* ==========================================
+   1) FORMATO GENERAL (STYLE.CSS)
+   Afecta al contenedor, sidebar y menú de todas las páginas.
+========================================== */
+@media screen and (max-width: 768px) and (orientation: portrait) {
+    body {
+        padding: 10px;
+        height: auto;
+        min-height: 100vh;
+        display: block;
+        overflow-x: hidden;
+    }
+
+    .contenedor {
+        width: 97%;
+        max-width: 100%;
+        height: auto;
+        min-height: auto;
+        max-height: none;
+        margin: 0 auto;
+        border-radius: var(--radius-md);
+        display: flex;
+        flex-direction: column;
+        overflow: visible;
+        box-shadow: none;
+        transform: none; /* Ignora cualquier escalado previo */
+    }
+
+    .sidebar {
+        flex-direction: row;
+        justify-content: space-between; /* Cambiado para empujar el logo a la izquierda */
+        align-items: center;
+        padding: 10px 20px; /* Un poco más de espacio lateral */
+        border-right: none;
+        border-bottom: 1px solid rgba(0,0,0,.08);
+        width: 100%;
+        gap: 10px;
+    }
+
+    .logo {
+        width: 120px; /* Ajustado ligeramente */
+        padding: 0;
+        margin-top: -13px;
+        margin-left: -25px; /* Pequeño ajuste para pegarlo más al borde izquierdo */
+    }
+
+    .menu {
+        flex-direction: row;
+        gap: 40px;
+        margin-top: 0;
+        margin-right: 15px;
+    }
+
+
+    .menu-item {
+        font-size: 22px;
+        position: relative; /* Necesario para posicionar el texto */
+    }
+
+    /* REPARACIÓN DE LAS ETIQUETAS (MENU-TEXT) EN MÓVIL */
+    .menu-text {
+        display: block; /* Volvemos a permitir que existan */
+        position: absolute;
+        top: 40px; /* Aparecen debajo del ícono */
+        left: 55%;
+        transform: translateX(-50%) translateY(-10px);
+        background: var(--color-white);
+        padding: 3px 7px;
+        border-radius: 10px;
+        font-size: 11px;
+        white-space: nowrap;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        opacity: 0;
+        pointer-events: none;
+        transition: var(--transition);
+        z-index: 1001;
+    }
+
+    /* Cuando el menú tiene la clase .activo (al hacer clic) */
+    .menu.activo .menu-text {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+        pointer-events: auto;
+    }
+}
+
+
+
+    .contenedor > *:not(.sidebar) {
+        width: 100%;
+        padding: 15px;
+        overflow-y: auto;
+    }
+}
+
+/* ESCALADO HORIZONTAL (Para que se vea como en Laptop) */
+@media screen and (max-width: 900px) and (orientation: landscape) {
+    body {
+        padding: 0;
+        margin: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        overflow: hidden;
+    }
+
+    .contenedor {
+        transform-origin: center center;
+        transform: scale(calc(100vw / 1100));
+        margin: 0;
+    }
+}
+
+/* ==========================================
+   2) SECCIÓN: INDEX (CV GENERAL)
+========================================== */
+
+@media screen and (max-width: 768px) and (orientation: portrait) {
+    
+    .hero {
+        height: 420px !important; /* Altura suficiente para ver todo */
+        position: relative;
+    }
+
+
+.firma-izquierda {
+        position: absolute !important;
+        left: 10px !important;
+        top: 170px; /* Ajusta la posición vertical */
+        z-index: 15 !important;
+    }
+
+    .firma-izquierda img {
+        width: 180px; /* <--- CAMBIA ESTE VALOR para el tamaño de la firma */
+        height: auto;
+    }
+
+    /* Sticker central: Ajustado para que se vea como en tu referencia */
+    .sticker-central {
+        display: block !important;
+        width: 320px !important;
+        height: 320px !important;
+        top: -10px !important;
+        left: 50% !important;
+        transform: translateX(-50%) !important;
+        z-index: 2 !important;
+    }
+
+    /* Recuadro Sobre Mí (Izquierda) */
+    .card-info {
+        position: absolute !important;
+        width: 46% !important; 
+        height: 120px;
+        left: 3% !important;   
+        top: 270px; /* Bajamos para que no tape la cara */
+        padding: 12px !important;
+        margin: 0 !important;
+        z-index: 10 !important;
+    }
+
+    /* Recuadro Skills (Derecha) */
+    .panel-derecho {
+        position: absolute !important;
+        width: 46% !important;
+        right: 3% !important;  
+        top: 210px !important; /* Misma altura que Sobre Mí */
+        margin: 0 !important;
+        z-index: 10 !important;
+    }
+
+    .card-extra {
+        width: 100% !important; 
+        padding: 12px !important;
+        margin: 0 !important;
+    }
+
+    /* Recuadro Estudios (Debajo de ambos) */
+    .card-extra.estudios {
+        position: absolute;
+        bottom: 15px;
+        left:1px;
+        top:90px;
+        height: 96px;
+        padding: 10px;
+        z-index: 10;
+    }
+
+    /* Ajuste de textos para que quepan en el espacio pequeño */
+    .card-info h3, .card-extra h3 {
+        font-size: 15px !important;
+        margin-bottom: 5px !important;
+    }
+
+    .info-item {
+        font-size: 9px !important;
+        margin: 4px 0 !important;
+    }
+
+    .skills-tags {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        gap: 4px !important;
+    }
+
+    .skills-tags span {
+        font-size: 8px !important;
+        padding: 3px 6px !important;
+    }
+
+   /* CAMBIAR TAMAÑO DEL STICKER DE SOFTWARES */
+    .sticker-soft {
+        position: absolute !important;
+        top: -60px; 
+        right: 5px;
+        /* CAMBIA EL 0.5 por 0.6, 0.7, etc., para ajustar el tamaño */
+        transform: scale(0.9) rotate(5deg) !important; 
+        z-index: 5 !important;
+    }
+
+.sticker-experiencia{
+    top:-176px;
+    left:50px;
+    width:300px;
+
+}
+
+}
+
+/* ==========================================
+   3) SECCIÓN: PORTAFOLIO
+========================================== */
+
+@media screen and (max-width: 768px) and (orientation: portrait) {
+
+    .portfolio-content {
+        padding: 10px;
+    }
+
+    .visual-header h1 {
+        font-size: 35px;
+    }
+
+    .firma-portafolio {
+        width: 120px;
+    }
+
+    .showcase-card img {
+        width: 120px;
+    }
+
+    .portfolio-showcase {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 30px !important; /* Un poco más de espacio para los stickers grandes */
+        padding: 15px !important;
+        margin-top: 30px !important;
+        align-items: center !important;
+    }
+
+    .showcase-card {
+        width: 85% !important; /* Un poco más angostos para resaltar el zigzag */
+        max-width: 320px !important;
+        height: 70px !important;
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        background: #434a49 !important;
+        border-radius: 25px !important;
+        position: relative !important;
+    }
+
+    .showcase-bg {
+        display: none !important;
+    }
+
+    /* --- ESTILO PARA BOTONES 1 Y 3 (Sticker a la izquierda) --- */
+    .showcase-card:nth-child(odd) {
+        justify-content: flex-start !important;
+        margin-left: 20px !important;
+    }
+
+    .showcase-card:nth-child(odd) img {
+        width: 140px !important;
+        left: -35px !important;
+        right: auto !important;
+        top: 50% !important;
+        transform: translateY(-50%) !important;
+        position: absolute !important;
+        z-index: 2 !important;
+    }
+
+    .showcase-card:nth-child(odd) h3 {
+        margin-left: 110px !important;
+        margin-right: 0 !important;
+        text-align: center !important;
+        font-size: 15px !important;
+        color: white !important;
+        font-family: 'StretchPro' !important;
+    }
+
+    /* --- ESTILO PARA BOTONES 2 Y 4 (Sticker a la derecha) --- */
+    .showcase-card:nth-child(even) {
+        justify-content: flex-end !important;
+        margin-right: 20px !important;
+    }
+
+    .showcase-card:nth-child(even) img {
+        width: 140px !important;
+        right: -35px !important; /* Lo movemos a la derecha */
+        left: auto !important;
+        top: 50% !important;
+        transform: translateY(-50%) !important;
+        position: absolute !important;
+        z-index: 2 !important;
+    }
+
+    .showcase-card:nth-child(even) h3 {
+        margin-right: 90px !important; /* Espacio para el sticker a la derecha */
+        margin-left: 0 !important;
+        text-align: right !important;
+        font-size: 15px !important;
+        color: white !important;
+        font-family: 'StretchPro' !important;
+    }
+
+
+/* Botón 1 - Ilustración */
+.showcase-card:nth-child(1) h3{
+    transform: translate(0px, 62px) !important;
+}
+
+/* Botón 2 - Modelado 3D */
+.showcase-card:nth-child(2) h3{
+    transform: translate(-10px, 62px) !important;
+}
+
+/* Botón 3 - Diseño Editorial */
+.showcase-card:nth-child(3) h3{
+    transform: translate(-20px, 71px) !important;
+}
+
+/* Botón 4 - Publicidad */
+.showcase-card:nth-child(4) h3{
+    transform: translate(-20px, 62px) !important;
+}
+
+
+    .showcase-card:active {
+        transform: scale(0.97) !important;
+    }
+}
+
+
+
+/* PORTAFOLIO - MENÚ COMPACTO (MÓVIL)*/
+@media screen and (max-width: 768px) and (orientation: portrait) {
+
+.portfolio-showcase.showcase-open{
+
+    width:95% !important;
+
+    align-items:center !important;
+
+    gap:12px !important;
+
+    padding:12px !important;
+
+    height:auto !important;
+
+    flex-direction: row !important;
+}
+
+
+/* Ocultar el fondo negro de TODOS los botones */
+.showcase-open .showcase-bg{
+    display:none !important;
+}
+
+
+.showcase-open .showcase-card.active-card{
+
+    width:100% !important;
+
+    max-width:330px !important;
+
+    height:85px !important;
+
+    background:#434a49 !important;
+
+    border-radius:22px !important;
+
+    position:relative !important;
+
+    padding-left:95px !important;
+}
+
+
+
+/* ==================================================
+   MENÚ COMPACTO - MÓVIL
+================================================== */
+
+
+@media screen and (max-width: 768px) and (orientation: portrait) {
+
+.portfolio-showcase.showcase-open{
+
+    width:95% !important;
+    height:auto !important;
+
+    display:flex !important;
+    flex-wrap:wrap !important;
+    flex-direction:row !important;
+
+    justify-content:center !important;
+    align-items:center !important;
+
+    gap:10px !important;
+
+    padding:12px !important;
+
+    margin:15px auto 0 auto !important;
+
+    border-radius:22px !important;
+}
+
+
+/* Ocultar los recuadros negros pequeños */
+.showcase-open .showcase-bg{
+    display:none !important;
+}
+
+
+/* ==================================================
+   BOTONES NO ACTIVOS (SOLO STICKERS)
+================================================== */
+
+.showcase-open .showcase-card:not(.active-card){
+
+    order:1 !important;
+
+    width:60px !important;
+    min-width:60px !important;
+    max-width:60px !important;
+
+    height:60px !important;
+
+    flex:none !important;
+
+    background:none !important;
+    border-radius:0 !important;
+
+    display:flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+
+    margin:0 !important;
+    padding:0 !important;
+}
+
+
+/* Solo mostrar el sticker */
+.showcase-open .showcase-card:not(.active-card) img{
+
+    position:relative !important;
+
+    width:75px !important;
+
+    left:auto !important;
+    right:auto !important;
+    top:auto !important;
+
+    transform:none !important;
+
+    margin:0 !important;
+}
+
+
+/* Ocultar texto */
+.showcase-open .showcase-card:not(.active-card) h3{
+    display:none !important;
+}
+
+
+/* ==================================================
+   BOTÓN ACTIVO
+================================================== */
+
+.showcase-open .showcase-card.active-card{
+
+    order:2 !important;
+
+    width:100% !important;
+    max-width:230px !important;
+    height:60px !important;
+
+    background:#434a49 !important;
+
+    border-radius:22px !important;
+
+    position:relative !important;
+
+    display:flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+
+    padding-left:75px !important;
+
+    margin-top:5px !important;
+    margin-left:0 !important;
+    margin-right:0 !important;
+
+    align-self:center !important;
+}
+
+
+/* Sticker del botón activo */
+.showcase-open .showcase-card.active-card img{
+
+    position:absolute !important;
+
+    left:-20px !important;
+    top:50% !important;
+
+    width:160px !important;
+
+    transform:translateY(-50%) !important;
+
+    margin:0 !important;
+}
+
+
+/* Texto del botón activo */
+.showcase-open .showcase-card.active-card h3{
+
+    position:absolute !important;
+
+    top:50% !important;
+
+    transform:translateY(-28px) !important;
+
+    display:block !important;
+
+    color:white !important;
+    
+    font-size:12px !important;
+    line-height:1.15 !important;
+    letter-spacing:.5px !important;
+
+    font-family:'StretchPro' !important;
+
+    white-space:normal !important;
+}
+
+
+/* Posición del texto por sección */
+
+/* Ilustración */
+.showcase-open .showcase-card:nth-child(1).active-card h3{
+    left:20px !important;
+}
+
+/* Modelado 3D */
+.showcase-open .showcase-card:nth-child(2).active-card h3{
+    left:140px !important;
+}
+
+/* Diseño Editorial */
+.showcase-open .showcase-card:nth-child(3).active-card h3{
+    left:20px !important;
+}
+
+/* Publicidad */
+.showcase-open .showcase-card:nth-child(4).active-card h3{
+    left:140px !important;
+}
+
+
+/* "PORTAFOLIO" en el menú compacto */
+.showcase-open .showcase-card.active-card h3::before{
+
+    display:block !important;
+
+    font-size:30px !important;
+
+    letter-spacing:1px !important;
+
+    margin-bottom:2px !important;
+}
+
+
+/* ==================================================
+   ILUSTRACIÓN - MÓVIL
+================================================== */
+@media screen and (max-width: 768px) and (orientation: portrait) {
+/* ===========================
+   CARRUSEL DE ILUSTRACIONES
+=========================== */
+
+.ilustracion-container{
+
+    width:100% !important;
+
+    padding:40px 15px !important;
+
+    border-radius:25px !important;
+}
+
+.ilustracion-row{
+
+    display:grid !important;
+
+    grid-template-columns:repeat(2,1fr);
+
+    gap:35px 20px !important;
+
+    justify-items:center;
+
+    width:100%;
+}
+
+.ilustracion-item{
+
+    width:120px !important;
+
+    height:120px !important;
+}
+
+.img-color{
+
+    width:170px !important;
+}
+
+
+/* ==================================================
+   GALERÍA SPOTIFY - MÓVIL
+================================================== */
+
+.album-slider{
+
+    display:flex !important;
+    flex-direction:column !important;
+    align-items:center !important;
+    justify-content:center !important;
+
+    gap:20px !important;
+}
+
+/* Contenedor de los dos botones */
+.music-selector{
+
+    width:100% !important;
+
+    display:flex !important;
+    justify-content:center !important;
+    align-items:center !important;
+
+    gap:18px !important;   /* antes 10px */
+
+    margin:0 auto !important;
+}
+
+
+/* Escalamos TODO el reproductor */
+.player-ui{
+
+    width:270px !important;   /* antes 170px */
+    height:87px !important;   /* antes 90px */
+    right:16px !important;
+    top:auto !important;
+}
+
+.player-left{
+    padding:10px 0 10px 18px !important;
+}
+
+.song-info h4{
+    font-size:10px !important;
+}
+
+.song-info span{
+    font-size:9px !important;
+}
+
+.progress{
+    width:70% !important;
+}
+
+.controls{
+
+    gap:8px !important;
+    padding-right:58px !important;
+}
+
+.controls i{
+    font-size:12px !important;
+}
+
+.controls .fa-play{
+    width:20px !important;
+    height:20px !important;
+    font-size:11px !important;
+}
+
+
+.player-right{
+
+    width:65px !important;
+    height:65px !important;
+
+    right:-18px !important;
+}
+
+.player-cover{
+
+    width:90px !important;
+    height:90px !important;
+}
+
+.favorite-btn{
+
+    width:20px !important;
+    height:20px !important;
+    right:-18px !important;
+
+    font-size:11px !important;
+}
+
+
+
+/* El escenario queda debajo */
+.album-stage{
+
+    width:70% !important;
+    right:0 !important;
+    left:0 !important;
+
+    margin:0 auto !important;
+
+    display:flex !important;
+    justify-content:center !important;
+    align-items:center !important;
+}
+
+
+/* IMPORTANTE:
+   solo el álbum activo debe verse */
+.album{
+
+    display:none !important;
+}
+
+
+.album.active{
+
+    display:flex !important;
+
+    justify-content:center !important;
+    align-items:center !important;
+
+    width:100% !important;
+}
+
+/* Disco más pequeño */
+.vinyl-card{
+
+    width:240px !important;
+    height:185px !important;
+}
+
+.cover{
+
+    width:240px !important;
+    left:-50px !important;
+   top:-60px !important;
+}
+
+.vinyl{
+
+    width:180px !important;
+    left:65px !important;
+    top:-29px !important;
+}
+
+/* ==========================================
+   CONTENEDOR DEL APARTADO SPOTIFY - MÓVIL
+========================================== */
+
+.music-gallery{
+
+    margin-top:80px !important;
+
+    position:relative !important;
+}
+
+/* Recuadro blanco */
+.music-gallery::before{
+
+    width:95% !important;
+    max-width:340px !important;
+
+    height:450px !important;
+
+    top:-55px !important;
+    left:50% !important;
+
+    transform:translateX(-50%) !important;
+
+    border-radius:30px !important;
+}
+
+/* Capa líquida */
+.liquid-layer{
+
+    width:95% !important;
+    max-width:340px !important;
+
+    height:450px !important;
+
+    top:-55px !important;
+    left:50% !important;
+
+    transform:translateX(-50%)  !important;
+
+    border-radius:30px !important;
+}
+
+
+
+/* ===========================
+   REPRODUCTORES + DISCOS
+=========================== */
+
+.reproductor-discos-container{
+
+    display:flex !important;
+
+    flex-direction:column !important;
+
+    gap:45px !important;
+
+    margin:30px auto 0 !important;
+
+    width:100% !important;
+}
+
+
+/* Cada fila */
+.reproductores-centro{
+
+    display:flex !important;
+
+    flex-direction:column !important;
+
+    gap:45px !important;
+
+    width:100% !important;
+
+    margin:0 !important;
+}
+
+
+
+/* Reproductor + Disco */
+
+.reproductor-animado{
+
+    width:310px !important;
+
+    height:350px !important;
+
+    top: -352px;
+    right:20% !important;
+
+}
+
+
+.reproductores-centro .reproductor-animado:first-child{
+
+    width:270px !important;
+
+    height:310px !important;
+
+    align-self:flex-start !important;
+
+    margin-left:30px !important;
+
+}
+
+
+.reproductores-centro .reproductor-animado:last-child{
+
+    width:270px !important;
+
+    height:310px !important;
+
+    align-self:flex-end !important;
+
+    margin-right:-118px !important;
+}
+
+
+/* ==========================================
+   DISCO IZQUIERDO
+========================================== */
+
+.disco-giratorio.left{
+
+    width:300px !important;
+    height:300px !important;
+
+    align-self:flex-end !important;
+
+    margin-right:-130px !important;
+    margin-top:30px !important;
+}
+
+
+/* ==========================================
+   DISCO DERECHO
+========================================== */
+
+.disco-giratorio.right{
+
+    width:300px !important;
+    height:300px !important;
+
+    align-self:flex-start !important;
+
+    margin-left:-130px !important;
+    margin-top:-700px !important;
+}
+
+/* ===========================
+   CARTAS
+=========================== */
+
+
+.cartas-ilustracion{
+
+    display:flex !important;
+
+    flex-direction:row !important;
+
+    justify-content:center !important;
+
+    align-items:center !important;
+
+    gap:1px !important;
+
+    margin-top:50px !important;
+
+    padding-bottom:60px !important;
+
+    flex-wrap:nowrap !important;
+}
+
+.card-3d-container{
+
+    width:245px !important;
+
+    height:305px !important;
+
+    flex-shrink:0 !important;
+}
+
+.card-3d-container:first-child{
+
+    margin-right:-30px !important;
+}
+
+.card-3d-container:last-child{
+
+    margin-left:-30px !important;
+}
+
+
+/* ==========================================
+   MODELADO 3D - SUNNY (MÓVIL)
+========================================== */
+
+@media screen and (max-width:768px){
+
+.modelado-grid{
+
+    display:flex !important;
+    flex-direction:column !important;
+    gap:25px !important;
+}
+
+
+/* Reiniciar desplazamiento del escritorio */
+.info-card-modelado{
+
+    transform:none !important;
+
+    padding-top:130px !important;
+
+    margin-bottom:15px !important;
+}
+
+
+/* Sticker */
+
+.sticker-sunny{
+
+    width:170px !important;
+
+    top:-35px !important;
+
+    left:52% !important;
+    right:auto !important;
+
+    transform:translateX(-50%) !important;
+}
+
+
+/* Texto */
+
+.info-card-modelado h2{
+
+    margin-top:0 !important;
+
+    font-size:11px !important;
+}
+
+.info-card-modelado h1{
+
+    font-size:54px !important;
+
+    margin-top:2px !important;
+
+    margin-bottom:-8px !important;
+}
+
+
+/* Imagen */
+
+.preview-box{
+
+    width:98% !important;
+
+    height:200px !important;
+
+    margin-top:-10px !important;
+}
+
+
+/* Paleta */
+
+.paleta-modelado{
+
+    margin-top:18px !important;
+}
+
+
+/* Orden */
+
+.modelado-grid>.info-card-modelado{
+
+    order:1 !important;
+}
+
+.modelado-grid>.viewer-card{
+
+    order:2 !important;
+
+    width:100% !important;
+
+    height:320px !important;
+}
+
+.modelado-grid>.carousel-card{
+
+    order:3 !important;
+
+    width:80% !important;
+
+    height:270px !important;
+}
+
+}
+
+
+/* ==========================================
+   MODELADO BMO - MÓVIL
+========================================== */
+@media screen and (max-width: 768px) and (orientation: portrait) {
+
+
+.modelado-bmo{
+
+    display:flex !important;
+    flex-direction:column !important;
+    gap:30px !important;
+    margin-top:15px !important;   /* antes heredaba 90px */
+    padding-top:10px !important;  /* antes heredaba 50px */
+}
+
+
+/* Columna del visor */
+.modelado-bmo .bmo-columna-izquierda{
+
+    order:3 !important;
+
+    width:100% !important;
+}
+
+
+/* Columna derecha (info + carrusel) */
+.modelado-bmo .bmo-columna-derecha-agrupada{
+
+    display:flex !important;
+    flex-direction:column !important;
+
+    width:100% !important;
+}
+
+
+/* Sticker y paleta primero */
+.modelado-bmo .info-bmo{
+
+    order:1 !important;
+
+    transform:none !important;
+
+    margin-top:60px !important;
+    margin-bottom:20px !important;
+}
+
+.modelado-bmo .bmo-paleta-izquierda{
+
+    top:20px !important;
+}
+
+.modelado-bmo .bmo-paleta-derecha{
+
+    top:20px !important;
+}
+
+/* Carrusel después */
+.modelado-bmo .carousel-bmo-interno{
+
+    order:2 !important;
+
+    width:100% !important;
+    max-width:330px !important;
+
+    height:220px !important;
+
+    margin:0 auto !important;
+
+    transform:none !important;
+}
+
+
+/* Visor al final */
+.modelado-bmo .viewer-card{
+
+    width:100% !important;
+
+    height:320px !important;
+}
+
+
+
+/* ==========================================
+   DISEÑO EDITORIAL - MÓVIL
+========================================== */
+
+@media screen and (max-width:768px){
+
+/* Las revistas continúan en columna */
+.revistas-container{
+
+    display:flex !important;
+    flex-direction:column !important;
+
+    align-items:center !important;
+
+    gap:45px !important;
+}
+
+
+/* Contenedor de cada revista */
+.revista-wrapper{
+
+    width:100% !important;
+
+    max-width:260px !important;
+
+    display:flex !important;
+
+    flex-direction:column !important;
+
+    align-items:center !important;
+}
+
+
+/* Sinopsis siempre visible */
+.sinopsis{
+
+    opacity:1 !important;
+
+    transform:none !important;
+
+    pointer-events:auto !important;
+
+    margin-top:18px !important;
+
+    display:block !important;
+}
+
+
+/* Texto un poco más grande para móvil */
+.sinopsis p{
+
+    font-size:13px !important;
+
+    line-height:1.5 !important;
+
+    text-align:center !important;
+}
+
+
+/* Eliminar el efecto hover en móviles */
+.revista-wrapper:hover ._df_thumb{
+
+    transform:none !important;
+}
+
+}
+
+
+/* ==========================================
+   PUBLICIDAD - MÓVIL
+========================================== */
+
+@media screen and (max-width:768px){
+
+.publicidad-container{
+
+    display:flex !important;
+    flex-direction:column !important;
+
+    justify-content:center !important;
+    align-items:center !important;
+
+    gap:25px !important;
+
+    min-height:auto !important;
+
+    padding:30px 0 60px !important;
+}
+
+
+.carpeta-wrapper.abierta{
+
+    transform:scale(.75) !important;
+
+    margin:0 auto !important;
+}
+
+.publicidad-carrusel{
+
+    position:relative !important;
+
+    top:auto !important;
+    right:auto !important;
+
+    transform:none !important;
+
+    width:170% !important;
+    max-width:330px !important;
+
+    height:330px !important;
+
+    margin:0 auto !important;
+
+    opacity:0;
+}
+
+.publicidad-carrusel.visible{
+
+    opacity:1;
+
+    transform:none !important;
+}
+
+.publicidad-carrusel .flecha.izquierda{
+
+    left:5px !important;
+}
+
+.publicidad-carrusel .flecha.derecha{
+
+    right:5px !important;
+}
+
+
+
+
+/* ==========================================
+   4) SECCIÓN: CONTACTO
+========================================== */
+
+@media screen and (max-width: 768px) and (orientation: portrait) {
+    
+    .contacto-box {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        padding: 20px !important;
+        height: auto !important;
+        text-align: center !important;
+    }
+
+    .contacto-info {
+        display: contents !important;
+    }
+
+    /* 1. Título */
+    .contacto-info h1 {
+        order: 1 !important;
+        width: 100% !important;
+        margin: 0 0 20px 0 !important;
+        font-size: 45px !important;
+        color: white;
+        position: static !important;
+    }
+
+    /* 2. Personaje: Centrado forzado */
+.contacto-personaje {
+    order: 2 !important;
+
+    width: 300px !important;
+    margin: 0 auto -60px auto !important;
+
+    position: static !important;
+    left: auto !important;
+    right: auto !important;
+
+    transform: translateX(-22px) translateY(-25px) !important;
+
+    align-self: center !important;
+}
+
+    /* 3. Correo y Teléfono: Ícono y texto PEGADOS */
+    .contacto-info p {
+        order: 3 !important;
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: center !important; /* Centra el conjunto icono+texto */
+        gap: 8px !important; /* Espacio pequeño entre icono y texto */
+        width: 100% !important;
+        margin: 0 0 12px 0 !important;
+        
+        color: #434a49 !important;
+        font-size: 14px !important;
+        font-weight: bold !important;
+    }
+
+    /* Aseguramos que el ícono esté pegado al texto */
+    .contacto-info p i {
+        display: inline-block !important;
+        margin: 0 !important;
+        color: #434a49 !important;
+        font-size: 16px !important;
+        position: static !important; /* Evita que flote lejos */
+    }
+
+    
+    .whatsapp-link{
+    padding:6px 14px;
+
+    background:#7fdbce;
+
+    color:#434a49;
+
+    font-weight:bold;
+
+    text-decoration:none;
+
+    border-radius:20px;
+
+    transition:.3s ease;
+}
+
+    /* 4. Formulario */
+    .contacto-form {
+        order: 4 !important;
+        width: 100% !important;
+        margin-top: 20px !important;
+    }
+
+   .contacto-form h2{
+    color:#4dab9d;
+}
+
+
+    .botones {
+        flex-direction: row !important;
+        gap: 10px !important;
+    }
+
+    .botones button {
+        flex: 1 !important;
+    }
+}
+
+
+
+
+
+
+
+
+
+

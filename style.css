@@ -1,0 +1,255 @@
+/* ==================================================
+   1) FUENTES
+================================================== */
+
+@font-face{
+    font-family:'ImpactCustom';
+    src:url('Impact.ttf');
+}
+
+@font-face{
+    font-family:'StretchPro';
+    src:url('StretchPro.otf');
+}
+
+@font-face{
+    font-family:'BerlinSans';
+    src:url('BRLNSR.ttf');
+}
+
+@font-face{
+    font-family:'OhChewy';
+    src:url('Oh Chewy.ttf');
+}
+
+/* ==================================================
+   2) VARIABLES GLOBALES
+================================================== */
+
+:root{
+    --color-primary:#5dc0b9;
+    --color-primary-light:#81d6d0;
+    --color-secondary:#8fd7d1;
+    --color-accent:#bdefff;
+
+    --color-dark:#434a49;
+    --color-text:#555;
+    --color-muted:#777;
+    --color-soft:#666;
+
+    --color-white:#ffffff;
+    --color-bg:#ececec;
+
+    --glass-white:rgba(255,255,255,.75);
+    --glass-soft:rgba(255,255,255,.55);
+    --glass-card:rgba(255,255,255,.85);
+
+    --shadow-main:0 25px 60px rgba(0,0,0,.15);
+    --shadow-card:0 10px 30px rgba(0,0,0,.12);
+    --shadow-soft:0 8px 20px rgba(0,0,0,.08);
+
+    --blur-main:18px;
+    --blur-card:15px;
+
+    --radius-xl:40px;
+    --radius-lg:30px;
+    --radius-md:25px;
+    --radius-sm:20px;
+
+    --font-title:'ImpactCustom', sans-serif;
+    --font-subtitle:'StretchPro', sans-serif;
+    --font-body:'BerlinSans', Arial, sans-serif;
+
+    --transition:.3s ease;
+}
+
+
+/* ==================================================
+   3) RESET GENERAL
+================================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+img{
+    display:block;
+}
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+button,
+input,
+textarea{
+    font:inherit;
+}
+
+/* ==================================================
+   4) BASE GENERAL DEL SITIO
+================================================== */
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    height: 100vh; /* Forzamos el alto de la pantalla */
+    display:flex;
+    justify-content:center;
+    align-items:center; /* Centramos el contenedor verticalmente */
+    padding:20px 50px;
+
+    font-family:var(--font-body);
+
+    background:url("Fondo CV-04.png") no-repeat center center;
+    background-size:cover;
+}
+
+/* ==================================================
+   5) CONTENEDOR PRINCIPAL
+================================================== */
+
+.contenedor{
+    width: 1050px; /* Reducido para efecto flotante */
+    max-width: 95%;
+    height: 85vh; /* Reducido para que flote verticalmente */
+    max-height: 820px;
+    min-height: 600px;
+
+    display:grid;
+    grid-template-columns:110px 1fr 320px;
+    align-self: center; /* Centrado vertical dentro del body */
+
+    overflow:hidden;
+
+    border-radius:var(--radius-xl);
+
+    background:var(--glass-white);
+    backdrop-filter:blur(var(--blur-main));
+
+    box-shadow:var(--shadow-main);
+}
+
+
+/* ==================================================
+   6) SIDEBAR IZQUIERDO
+================================================== */
+
+.sidebar{
+    position:relative;
+    z-index:200;
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:20px;
+
+    padding:100px 20px 20px;
+
+    background:var(--glass-soft);
+    border-right:1px solid rgba(0,0,0,.08);
+}
+
+.logo{
+    width:190px;
+    flex-shrink:0;
+}
+
+.logo img{
+    width:100%;
+    height:auto;
+    object-fit:contain;
+    max-width:none;
+}
+
+/* ==================================================
+   7) MENÚ LATERAL
+================================================== */
+
+.menu{
+    position:relative;
+    z-index:20;
+
+    display:flex;
+    flex-direction:column;
+    gap:25px;
+
+    margin-top:5px;
+}
+
+.menu-item{
+    position:relative;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    font-size:22px;
+    color:var(--color-soft);
+
+    cursor:pointer;
+
+    transition:var(--transition);
+}
+
+.menu-item:hover{
+    color:var(--color-primary);
+    transform:scale(1.15);
+}
+
+.menu-text{
+    position:absolute;
+    left:60px;
+
+    padding:6px 12px;
+
+    border-radius:12px;
+
+    font-size:12px;
+
+    color:var(--color-text);
+
+    background:var(--color-white);
+
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+
+    opacity:0;
+    pointer-events:none;
+
+    transform:translateX(-10px);
+
+    transition:var(--transition);
+}
+
+.menu.activo .menu-text{
+    opacity:1;
+    transform:translateX(0);
+}
+
+
+
+
+/* ==================================================
+   9) ANIMACIONES GLOBALES
+================================================== */
+
+@keyframes fade{
+
+    from{
+        opacity:0;
+        transform:translateY(5px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+
+

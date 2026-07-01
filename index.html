@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> CV | Liliana Pat</title>
+<link rel="icon" href="inicial.png" type="image/png">
+
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="index.css">
+<link rel="stylesheet" href="mobile.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<div class="contenedor">
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <img src="Inicial.png" alt="Iniciales">
+        </div>
+
+        <div class="menu">
+
+            <a href="index.html" class="menu-item">
+                <i class="fa-solid fa-house"></i>
+                <span class="menu-text">Inicio</span>
+            </a>
+
+            <a href="portafolio.html" class="menu-item">
+                <i class="fa-solid fa-book"></i>
+                <span class="menu-text">Portafolio</span>
+            </a>
+
+            <a href="contacto.html" class="menu-item">
+                <i class="fa-solid fa-envelope"></i>
+                <span class="menu-text">Contacto</span>
+            </a>
+
+            <div class="menu-item" onclick="toggleMenu(this)">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+
+        </div>
+
+    </aside>
+
+    <main class="principal">
+
+        <div class="hero">
+            <div class="overlay"></div>
+
+
+<!-- STICKER ANIMADO -->
+
+<div class="sticker-central">
+
+    <img src="Feliz.png"
+         class="sticker-frame">
+
+    <img src="Guiño.png"
+         class="sticker-frame">
+
+</div>
+
+            <div class="firma-izquierda">
+                <img src="firma.png" alt="Firma">
+            </div>
+
+            <div class="card-info">
+                <h3>SOBRE MÍ</h3>
+
+                <div class="info-item">
+                    <i class="fa-solid fa-phone"></i>
+                    <span>999 670 7312</span>
+                </div>
+
+                <div class="info-item">
+                    <i class="fa-solid fa-envelope"></i>
+                    <span>lilianapat1204@gmail.com</span>
+                </div>
+
+                <div class="info-item">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <span>Mérida, Yucatán</span>
+                </div>
+
+                <div class="info-item">
+                    <i class="fa-solid fa-cake-candles"></i>
+                    <span>4 de diciembre de 2004</span>
+                </div>
+            </div>
+
+            <div class="panel-derecho">
+
+                <div class="card-extra">
+                    <h3>Skills</h3>
+
+                    <div class="skills-tags">
+                        <span>Ilustración</span>
+                        <span>Programación HTML5</span>
+                        <span>Publicidad</span>
+                        <span>Diseño editorial</span>
+                    </div>
+                </div>
+
+                <div class="card-extra estudios">
+                    <h3>Estudios</h3>
+                    <p>Lic. Diseño Gráfico Digital</p>
+                    <p>Centro Universitario República de México 2023-2026</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <aside class="lateral">
+
+        <!-- HOLA -->
+        <div class="bloque">
+            <h2 class="titulo hola">¡HOLA!</h2>
+            <p class="texto">
+                Soy Liliana, una entusiasta de las nuevas experiencias; me fascina el arte y las manualidades; así como el hacer que mis ideas tomen vida de manera visual y creativa. Disfruto explorar nuevas tendencias, estilos y herramientas para mejorar mis habilidades y aportar soluciones originales. ¡Siempre lista para colaborar con otras mentes creativas!
+            </p>
+        </div>
+
+        <!-- SOFTWARES -->
+        <div class="widget">
+
+            <h3 class="titulo-softwares">
+                SOFTWARES
+                <div class="sticker-soft">
+                    <img src="dibujo.png">
+                </div>
+            </h3>
+
+            <div class="skills-container">
+
+                <div class="skill-row" onclick="toggleSkill(this)">
+                    <img src="Illustrator.png">
+                    <div class="skill-info">
+                        <span class="nivel">Avanzado</span>
+                        <div class="barra-skill">
+                            <div class="fill illustrator" style="width:80%">80%</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="skill-row" onclick="toggleSkill(this)">
+                    <img src="Photoshop.png">
+                    <div class="skill-info">
+                        <span class="nivel">Intermedio</span>
+                        <div class="barra-skill">
+                            <div class="fill photoshop" style="width:60%">60%</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="skill-row" onclick="toggleSkill(this)">
+                    <img src="Indesing.png">
+                    <div class="skill-info">
+                        <span class="nivel">Intermedio-Avanzado</span>
+                        <div class="barra-skill">
+                            <div class="fill indesing" style="width:70%">70%</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="skill-row" onclick="toggleSkill(this)">
+                    <img src="Blender.png">
+                    <div class="skill-info">
+                        <span class="nivel">Básico</span>
+                        <div class="barra-skill">
+                            <div class="fill blender" style="width:40%">40%</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- EXPERIENCIA -->
+        <div class="bloque experiencia-bloque">
+
+            <div class="titulo-con-sticker">
+                <img src="juguito.png" class="sticker-experiencia">
+                <h2 class="titulo experiencia">MI EXPERIENCIA</h2>
+            </div>
+
+            <p class="texto">
+                Cuento con experiencia en diseño gráfico a través de mi servicio social, en la Dirección de Desarrollo Social y Combate a la Pobreza, donde desarrollé materiales visuales como flyers para redes sociales, lonas, roll ups y otros formatos publicitarios, adaptando cada propuesta a las necesidades de comunicación del proyecto.
+            </p>
+
+        </div>
+
+    </aside>
+
+</div>
+
+<script>
+function toggleSkill(element){
+    element.classList.toggle("activo");
+}
+
+function toggleMenu(element){
+    document.querySelector(".menu").classList.toggle("activo");
+}
+
+
+
+// STICKER TIPO GIF
+
+const frames =
+document.querySelectorAll(
+".sticker-frame"
+);
+
+let frameActual = 0;
+
+setInterval(()=>{
+
+frames[
+frameActual
+]
+.classList.remove(
+"active"
+);
+
+frameActual =
+(frameActual+1)
+%
+frames.length;
+
+frames[
+frameActual
+]
+.classList.add(
+"active"
+);
+
+},700);
+
+</script>
+
+</body>
+</html>
